@@ -34,6 +34,8 @@ body{background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-
 .splash-in{animation:splash-in .7s cubic-bezier(.32,.72,0,1)}
 @keyframes loadbar{from{width:0}to{width:100%}}
 .loadbar{animation:loadbar 1.5s ease-out forwards}
+html,body{overscroll-behavior-y:none}
+nav[aria-label="Menu"]{height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 </style></head><body><div id="root"></div><script>function jsxDEV(type,props){props=props||{};var children=props.children;var rest={};for(var k in props)if(k!=="children")rest[k]=props[k];return React.createElement(type,rest,children);}
 const { useEffect, useRef, useState } = React;
 const Icon = ({ size = 18, className = "" }) => jsxDEV("span", {
@@ -102,137 +104,137 @@ const teamName = (id) => TEAMS.find((t) => t.id === id)?.name ?? "";
 const ZERO_MERCY = ["DEV", "SANDY", "SCOFIELD", "BLAZE", "ADHITHYAN", "PLATO", "ANSU", "SON", "MAZIN", "RYUKEN", "LATEXO"];
 const FOUNDER = "BUSTHAN";
 const STANDINGS = [
-  { team: "GRIM REAPERS", p: 4, w: 3, d: 1, l: 0, gd: 42, pts: 10 },
-  { team: "TM VENGEANCE", p: 4, w: 3, d: 1, l: 0, gd: 27, pts: 10 },
-  { team: "ZORROX FC", p: 4, w: 3, d: 1, l: 0, gd: 24, pts: 10 },
-  { team: "SPARTANS", p: 4, w: 3, d: 0, l: 1, gd: 42, pts: 9 },
-  { team: "GRACIAS", p: 4, w: 2, d: 0, l: 2, gd: -6, pts: 6 },
-  { team: "MADBOMBS", p: 4, w: 2, d: 0, l: 2, gd: -15, pts: 6 },
-  { team: "MIGHTY KINGS", p: 4, w: 1, d: 1, l: 2, gd: -6, pts: 4 },
-  { team: "PRIME SANTOS", p: 4, w: 1, d: 0, l: 3, gd: -30, pts: 3 },
-  { team: "UNTOUCHABLES FC", p: 4, w: 0, d: 0, l: 4, gd: -36, pts: 0 },
-  { team: "PRIME UNITED FC", p: 4, w: 0, d: 0, l: 4, gd: -42, pts: 0 }
+  { team: "GRIM REAPERS", p: 5, w: 4, d: 1, l: 0, gd: 48, pts: 13 },
+  { team: "TM VENGEANCE", p: 5, w: 4, d: 1, l: 0, gd: 36, pts: 13 },
+  { team: "ZORROX FC", p: 5, w: 3, d: 1, l: 1, gd: 9, pts: 10 },
+  { team: "SPARTANS", p: 5, w: 3, d: 0, l: 2, gd: 33, pts: 9 },
+  { team: "GRACIAS", p: 5, w: 3, d: 0, l: 2, gd: 12, pts: 9 },
+  { team: "MIGHTY KINGS", p: 5, w: 2, d: 1, l: 2, gd: 3, pts: 7 },
+  { team: "MADBOMBS", p: 5, w: 2, d: 0, l: 3, gd: -21, pts: 6 },
+  { team: "UNTOUCHABLES FC", p: 5, w: 1, d: 0, l: 4, gd: -21, pts: 3 },
+  { team: "PRIME SANTOS", p: 5, w: 1, d: 0, l: 4, gd: -39, pts: 3 },
+  { team: "PRIME UNITED FC", p: 5, w: 0, d: 0, l: 5, gd: -60, pts: 0 },
 ];
-const S22_RAW = `RSE-RICHU|ZORROX FC|P2 W0 D0 L2|G3|GA6|CS0|Pts0|Ballon1.5
-RSE NAHHL|ZORROX FC|P3 W1 D1 L1|G5|GA2|CS1|Pts4|Ballon7.5
-APRU|ZORROX FC|P4 W4 D0 L0|G15|GA5|CS2|Pts12|Ballon21.5
-MAAZI|ZORROX FC|P4 W2 D0 L2|G8|GA10|CS0|Pts6|Ballon10
-ARN-BOON|ZORROX FC|P4 W3 D0 L1|G13|GA10|CS0|Pts9|Ballon15.5
+const S22_RAW = `RSE-RICHU|ZORROX FC|P3 W0 D0 L3|G6|GA10|CS0|Pts0|Ballon3
+RSE NAHHL|ZORROX FC|P4 W1 D1 L2|G5|GA3|CS1|Pts4|Ballon7.5
+APRU|ZORROX FC|P5 W4 D0 L1|G17|GA9|CS2|Pts12|Ballon22.5
+MAAZI|ZORROX FC|P5 W2 D0 L3|G8|GA12|CS0|Pts6|Ballon10
+ARN-BOON|ZORROX FC|P5 W4 D0 L1|G20|GA10|CS1|Pts12|Ballon23
 MIDHU_29|ZORROX FC|P1 W0 D0 L1|G1|GA4|CS0|Pts0|Ballon0.5
-AURA FARMER|ZORROX FC|P4 W4 D0 L0|G14|GA4|CS1|Pts12|Ballon20
-GINGERPELE|ZORROX FC|P4 W3 D0 L1|G10|GA8|CS0|Pts9|Ballon14
+AURA FARMER|ZORROX FC|P5 W4 D0 L1|G16|GA7|CS1|Pts12|Ballon21
+GINGERPELE|ZORROX FC|P5 W4 D0 L1|G13|GA10|CS0|Pts12|Ballon18.5
 FANUVEL|ZORROX FC|P4 W2 D1 L1|G8|GA5|CS1|Pts7|Ballon12
-JITHU|ZORROX FC|P1 W0 D1 L0|G0|GA0|CS1|Pts1|Ballon2
+JITHU|ZORROX FC|P2 W0 D1 L1|G0|GA2|CS1|Pts1|Ballon2
 SPIDHYMAHNN|ZORROX FC|P3 W1 D1 L1|G4|GA4|CS1|Pts4|Ballon7
-AFSAR|ZORROX FC|P2 W0 D0 L2|G3|GA6|CS0|Pts0|Ballon1.5
+AFSAR|ZORROX FC|P3 W0 D0 L3|G3|GA8|CS0|Pts0|Ballon1.5
 BUSTHAN|TM VENGEANCE|P1 W0 D0 L1|G0|GA3|CS0|Pts0|Ballon0
-SANGEETH|TM VENGEANCE|P4 W4 D0 L0|G10|GA5|CS0|Pts12|Ballon17
-FENBOY|TM VENGEANCE|P4 W3 D1 L0|G14|GA5|CS1|Pts10|Ballon18
+SANGEETH|TM VENGEANCE|P5 W4 D0 L1|G10|GA6|CS0|Pts12|Ballon17
+FENBOY|TM VENGEANCE|P5 W4 D1 L0|G19|GA5|CS2|Pts13|Ballon24.5
 YILDIZ7|TM VENGEANCE|P3 W2 D0 L1|G8|GA6|CS0|Pts6|Ballon10
-MISHAL|TM VENGEANCE|P3 W1 D0 L2|G5|GA6|CS1|Pts3|Ballon6.5
-DARK|TM VENGEANCE|P3 W1 D1 L1|G8|GA5|CS1|Pts4|Ballon9
-DILSHAD|TM VENGEANCE|P4 W1 D1 L2|G7|GA7|CS0|Pts4|Ballon7.5
-SHAHID|TM VENGEANCE|P4 W1 D1 L2|G5|GA7|CS1|Pts4|Ballon7.5
+MISHAL|TM VENGEANCE|P4 W2 D0 L2|G10|GA8|CS1|Pts6|Ballon12
+DARK|TM VENGEANCE|P4 W2 D1 L1|G11|GA5|CS2|Pts7|Ballon14.5
+DILSHAD|TM VENGEANCE|P5 W1 D1 L3|G8|GA10|CS0|Pts4|Ballon8
+SHAHID|TM VENGEANCE|P5 W2 D1 L2|G9|GA9|CS1|Pts7|Ballon12.5
 SHAAZ|TM VENGEANCE|P2 W1 D0 L1|G2|GA3|CS1|Pts3|Ballon5
-SALMAN OK|TM VENGEANCE|P4 W3 D1 L0|G11|GA5|CS1|Pts10|Ballon16.5
-WASIM|TM VENGEANCE|P0 W0 D0 L0|G0|GA0|CS0|Pts0|Ballon0
-FADHI|TM VENGEANCE|P4 W2 D2 L0|G11|GA5|CS1|Pts8|Ballon14.5
-FARHAN|PRIME SANTOS|P3 W1 D0 L2|G4|GA7|CS1|Pts3|Ballon6
-ABRAR|PRIME SANTOS|P4 W1 D1 L2|G8|GA8|CS1|Pts4|Ballon9
-ADHI|PRIME SANTOS|P4 W1 D0 L3|G3|GA9|CS0|Pts3|Ballon4.5
+SALMAN OK|TM VENGEANCE|P5 W3 D2 L0|G12|GA6|CS1|Pts11|Ballon18
+WASIM|TM VENGEANCE|P1 W0 D1 L0|G2|GA2|CS0|Pts1|Ballon2
+FADHI|TM VENGEANCE|P5 W3 D2 L0|G12|GA5|CS2|Pts11|Ballon19
+FARHAN|PRIME SANTOS|P4 W1 D1 L2|G5|GA8|CS1|Pts4|Ballon7.5
+ABRAR|PRIME SANTOS|P5 W2 D1 L2|G10|GA9|CS1|Pts7|Ballon13
+ADHI|PRIME SANTOS|P5 W1 D0 L4|G4|GA12|CS0|Pts3|Ballon5
 DAVEEN|PRIME SANTOS|P2 W0 D1 L1|G1|GA2|CS1|Pts1|Ballon2.5
-REHOOF|PRIME SANTOS|P0 W0 D0 L0|G0|GA0|CS0|Pts0|Ballon0
-SHOTO|PRIME SANTOS|P4 W2 D1 L1|G10|GA8|CS0|Pts7|Ballon12
+REHOOF|PRIME SANTOS|P1 W0 D1 L0|G2|GA2|CS0|Pts1|Ballon2
+SHOTO|PRIME SANTOS|P5 W2 D2 L1|G11|GA9|CS0|Pts8|Ballon13.5
 YASEEN|PRIME SANTOS|P3 W0 D0 L3|G5|GA13|CS0|Pts0|Ballon2.5
-AJ|PRIME SANTOS|P3 W0 D1 L2|G1|GA6|CS0|Pts1|Ballon1.5
+AJ|PRIME SANTOS|P4 W0 D1 L3|G1|GA7|CS0|Pts1|Ballon1.5
 ELBICHO|PRIME SANTOS|P1 W0 D0 L1|G0|GA1|CS0|Pts0|Ballon0
-SINAN|PRIME SANTOS|P4 W2 D1 L1|G7|GA6|CS1|Pts7|Ballon11.5
-SREEHARI|PRIME SANTOS|P4 W1 D1 L2|G8|GA13|CS1|Pts4|Ballon9
-ASWIN|PRIME SANTOS|P4 W1 D2 L1|G11|GA8|CS0|Pts5|Ballon10.5
-RXHN|GRIM REAPERS|P2 W1 D1 L0|G3|GA2|CS1|Pts4|Ballon6.5
-BUNNY|GRIM REAPERS|P2 W1 D1 L0|G5|GA2|CS1|Pts4|Ballon7.5
+SINAN|PRIME SANTOS|P5 W2 D1 L2|G9|GA10|CS1|Pts7|Ballon12.5
+SREEHARI|PRIME SANTOS|P5 W1 D2 L2|G11|GA16|CS1|Pts5|Ballon11.5
+ASWIN|PRIME SANTOS|P5 W1 D2 L2|G12|GA11|CS0|Pts5|Ballon11
+RXHN|GRIM REAPERS|P3 W2 D1 L0|G4|GA2|CS2|Pts7|Ballon11
+BUNNY|GRIM REAPERS|P3 W2 D1 L0|G7|GA3|CS1|Pts7|Ballon11.5
 TURBO|GRIM REAPERS|P1 W0 D0 L1|G0|GA2|CS0|Pts0|Ballon0
-HADIN|GRIM REAPERS|P4 W3 D1 L0|G16|GA4|CS1|Pts10|Ballon19
-NXG BLACK|GRIM REAPERS|P2 W0 D1 L1|G2|GA5|CS0|Pts1|Ballon2
+HADIN|GRIM REAPERS|P5 W4 D1 L0|G20|GA6|CS1|Pts13|Ballon24
+NXG BLACK|GRIM REAPERS|P3 W0 D1 L2|G2|GA7|CS0|Pts1|Ballon2
 AMAL G|GRIM REAPERS|P3 W1 D1 L1|G4|GA5|CS2|Pts4|Ballon8
-MOBIN|GRIM REAPERS|P3 W0 D2 L1|G5|GA6|CS0|Pts2|Ballon4.5
-AFLAH|GRIM REAPERS|P4 W3 D1 L0|G15|GA7|CS1|Pts10|Ballon18.5
-ASWIN|GRIM REAPERS|P4 W4 D0 L0|G9|GA2|CS2|Pts12|Ballon18.5
-WAX|GRIM REAPERS|P3 W1 D1 L1|G7|GA3|CS1|Pts4|Ballon8.5
+MOBIN|GRIM REAPERS|P4 W1 D2 L1|G9|GA7|CS0|Pts5|Ballon9.5
+AFLAH|GRIM REAPERS|P5 W3 D2 L0|G15|GA7|CS2|Pts11|Ballon20.5
+ASWIN|GRIM REAPERS|P5 W5 D0 L0|G12|GA3|CS2|Pts15|Ballon23
+WAX|GRIM REAPERS|P4 W1 D1 L2|G7|GA7|CS1|Pts4|Ballon8.5
 TYLER|GRIM REAPERS|P4 W4 D0 L0|G14|GA5|CS1|Pts12|Ballon20
-MONK-E|GRIM REAPERS|P4 W2 D1 L1|G7|GA8|CS1|Pts7|Ballon11.5
-PSM ERORR|MADBOMBS|P0 W0 D0 L0|G0|GA0|CS0|Pts0|Ballon0
-PSM CARLO|MADBOMBS|P4 W4 D0 L0|G14|GA4|CS1|Pts12|Ballon20
-SREE|MADBOMBS|P4 W2 D0 L2|G10|GA10|CS1|Pts6|Ballon12
+MONK-E|GRIM REAPERS|P5 W2 D1 L2|G8|GA10|CS1|Pts7|Ballon12
+PSM ERORR|MADBOMBS|P1 W0 D1 L0|G0|GA0|CS1|Pts1|Ballon2
+PSM CARLO|MADBOMBS|P5 W5 D0 L0|G18|GA4|CS2|Pts15|Ballon26
+SREE|MADBOMBS|P5 W2 D0 L3|G12|GA14|CS1|Pts6|Ballon13
 ALEN|MADBOMBS|P3 W1 D1 L1|G2|GA3|CS1|Pts4|Ballon6
-ASHBIN|MADBOMBS|P4 W2 D2 L0|G10|GA6|CS1|Pts8|Ballon14
-RABAH|MADBOMBS|P3 W0 D0 L3|G2|GA5|CS0|Pts0|Ballon1
-SAVAD|MADBOMBS|P3 W1 D0 L2|G5|GA6|CS0|Pts3|Ballon5.5
+ASHBIN|MADBOMBS|P5 W2 D2 L1|G11|GA10|CS1|Pts8|Ballon14.5
+RABAH|MADBOMBS|P4 W0 D0 L4|G3|GA8|CS0|Pts0|Ballon1.5
+SAVAD|MADBOMBS|P4 W2 D0 L2|G7|GA6|CS1|Pts6|Ballon10.5
 NINJA|MADBOMBS|P4 W0 D2 L2|G6|GA12|CS0|Pts2|Ballon5
-JD05|MADBOMBS|P3 W0 D0 L3|G4|GA17|CS0|Pts0|Ballon2
-JUSTVROH|MADBOMBS|P4 W1 D2 L1|G3|GA4|CS2|Pts5|Ballon8.5
-RAFIN|MADBOMBS|P2 W0 D2 L0|G3|GA3|CS1|Pts2|Ballon4.5
+JD05|MADBOMBS|P4 W0 D0 L4|G5|GA19|CS0|Pts0|Ballon2.5
+JUSTVROH|MADBOMBS|P5 W2 D2 L1|G5|GA5|CS2|Pts8|Ballon12.5
+RAFIN|MADBOMBS|P3 W0 D2 L1|G3|GA4|CS1|Pts2|Ballon4.5
 YOUNGER|MADBOMBS|P2 W0 D0 L2|G0|GA8|CS0|Pts0|Ballon0
-SHAHEEM|PRIME UNITED FC|P4 W0 D0 L4|G4|GA13|CS0|Pts0|Ballon2
-JASI|PRIME UNITED FC|P3 W2 D0 L1|G3|GA4|CS1|Pts6|Ballon8.5
+SHAHEEM|PRIME UNITED FC|P5 W0 D0 L5|G6|GA16|CS0|Pts0|Ballon3
+JASI|PRIME UNITED FC|P4 W2 D0 L2|G4|GA6|CS1|Pts6|Ballon9
 MAGGI|PRIME UNITED FC|P3 W0 D1 L2|G4|GA9|CS1|Pts1|Ballon4
-FAYIS MUHAMMED|PRIME UNITED FC|P4 W2 D1 L1|G5|GA5|CS1|Pts7|Ballon10.5
+FAYIS MUHAMMED|PRIME UNITED FC|P5 W2 D1 L2|G8|GA9|CS1|Pts7|Ballon12
 MISHHAL|PRIME UNITED FC|P1 W0 D0 L1|G2|GA6|CS0|Pts0|Ballon1
-MATHAAYI|PRIME UNITED FC|P3 W1 D0 L2|G5|GA9|CS0|Pts3|Ballon5.5
-AK27|PRIME UNITED FC|P4 W1 D0 L3|G6|GA11|CS0|Pts3|Ballon6
-KBD|PRIME UNITED FC|P4 W0 D2 L2|G4|GA9|CS0|Pts2|Ballon4
-DILLU|PRIME UNITED FC|P4 W2 D0 L2|G11|GA5|CS2|Pts6|Ballon13.5
+MATHAAYI|PRIME UNITED FC|P4 W1 D0 L3|G7|GA12|CS0|Pts3|Ballon6.5
+AK27|PRIME UNITED FC|P5 W1 D0 L4|G6|GA14|CS0|Pts3|Ballon6
+KBD|PRIME UNITED FC|P5 W1 D2 L2|G6|GA10|CS0|Pts5|Ballon8
+DILLU|PRIME UNITED FC|P5 W2 D0 L3|G12|GA7|CS2|Pts6|Ballon14
 SALMAN FARIS|PRIME UNITED FC|P2 W0 D0 L2|G0|GA6|CS0|Pts0|Ballon0
-SKIBIDES|PRIME UNITED FC|P0 W0 D0 L0|G0|GA0|CS0|Pts0|Ballon0
-DELPU|PRIME UNITED FC|P4 W1 D0 L3|G6|GA9|CS1|Pts3|Ballon7
+SKIBIDES|PRIME UNITED FC|P1 W0 D1 L0|G0|GA0|CS1|Pts1|Ballon2
+DELPU|PRIME UNITED FC|P5 W1 D0 L4|G8|GA15|CS1|Pts3|Ballon8
 RAMAN|GRACIAS|P4 W1 D2 L1|G5|GA6|CS2|Pts5|Ballon9.5
-MATHU|GRACIAS|P4 W3 D0 L1|G12|GA7|CS0|Pts9|Ballon15
-NIBIN|GRACIAS|P2 W1 D0 L1|G5|GA4|CS0|Pts3|Ballon5.5
-ZAAH|GRACIAS|P4 W0 D1 L3|G6|GA10|CS0|Pts1|Ballon4
-ARJUN|GRACIAS|P3 W0 D1 L2|G3|GA7|CS0|Pts1|Ballon2.5
-ZLATAN|GRACIAS|P2 W2 D0 L0|G5|GA1|CS1|Pts6|Ballon9.5
-SUHAIL|GRACIAS|P2 W0 D1 L1|G3|GA7|CS0|Pts1|Ballon2.5
-JUMAN|GRACIAS|P4 W1 D1 L2|G7|GA5|CS2|Pts4|Ballon9.5
-SULTAN|GRACIAS|P1 W1 D0 L0|G4|GA0|CS1|Pts3|Ballon6
-OXY DIOS|GRACIAS|P3 W2 D1 L0|G8|GA2|CS1|Pts7|Ballon12
+MATHU|GRACIAS|P5 W3 D0 L2|G13|GA9|CS0|Pts9|Ballon15.5
+NIBIN|GRACIAS|P3 W2 D0 L1|G7|GA5|CS0|Pts6|Ballon9.5
+ZAAH|GRACIAS|P5 W1 D1 L3|G12|GA12|CS0|Pts4|Ballon10
+ARJUN|GRACIAS|P4 W1 D1 L2|G7|GA10|CS0|Pts4|Ballon7.5
+ZLATAN|GRACIAS|P3 W3 D0 L0|G8|GA3|CS1|Pts9|Ballon14
+SUHAIL|GRACIAS|P3 W1 D1 L1|G6|GA7|CS1|Pts4|Ballon8
+JUMAN|GRACIAS|P5 W2 D1 L2|G9|GA6|CS2|Pts7|Ballon13.5
+SULTAN|GRACIAS|P2 W1 D1 L0|G4|GA0|CS2|Pts4|Ballon8
+OXY DIOS|GRACIAS|P4 W3 D1 L0|G11|GA4|CS1|Pts10|Ballon16.5
 OZIL|GRACIAS|P4 W1 D1 L2|G5|GA10|CS0|Pts4|Ballon6.5
 SREEHARI|GRACIAS|P3 W1 D0 L2|G4|GA8|CS1|Pts3|Ballon6
-NAVEEN|SPARTANS|P4 W2 D1 L1|G6|GA3|CS1|Pts7|Ballon11
-ARJUN|SPARTANS|P2 W2 D0 L0|G11|GA4|CS0|Pts6|Ballon11.5
-GOKUL|SPARTANS|P2 W1 D1 L0|G3|GA1|CS1|Pts4|Ballon6.5
+NAVEEN|SPARTANS|P5 W3 D1 L1|G9|GA4|CS1|Pts10|Ballon15.5
+ARJUN|SPARTANS|P3 W2 D0 L1|G11|GA7|CS0|Pts6|Ballon11.5
+GOKUL|SPARTANS|P3 W1 D2 L0|G5|GA3|CS1|Pts5|Ballon8.5
 CHRIS|SPARTANS|P4 W1 D3 L0|G9|GA6|CS1|Pts6|Ballon11.5
 SINAN|SPARTANS|P1 W0 D0 L1|G1|GA2|CS0|Pts0|Ballon0.5
-SAMIL|SPARTANS|P4 W2 D1 L1|G6|GA8|CS0|Pts7|Ballon10
-SAFIL|SPARTANS|P4 W3 D1 L0|G10|GA4|CS2|Pts10|Ballon17
-REX|SPARTANS|P3 W2 D1 L0|G6|GA1|CS2|Pts7|Ballon12
-MSD|SPARTANS|P1 W0 D1 L0|G0|GA0|CS1|Pts1|Ballon2
-SAHAD|SPARTANS|P4 W3 D0 L1|G9|GA8|CS1|Pts9|Ballon14.5
+SAMIL|SPARTANS|P5 W2 D1 L2|G6|GA9|CS0|Pts7|Ballon10
+SAFIL|SPARTANS|P5 W3 D2 L0|G11|GA5|CS2|Pts11|Ballon18.5
+REX|SPARTANS|P4 W3 D1 L0|G7|GA1|CS3|Pts10|Ballon16.5
+MSD|SPARTANS|P2 W0 D1 L1|G0|GA5|CS1|Pts1|Ballon2
+SAHAD|SPARTANS|P5 W3 D0 L2|G11|GA12|CS1|Pts9|Ballon15.5
 AIZEN|SPARTANS|P3 W2 D1 L0|G7|GA3|CS1|Pts7|Ballon11.5
-TANWEER|SPARTANS|P4 W2 D0 L2|G7|GA12|CS0|Pts6|Ballon9.5
-VINAYAK|UNTOUCHABLES FC|P1 W0 D0 L1|G3|GA4|CS0|Pts0|Ballon1.5
+TANWEER|SPARTANS|P5 W2 D0 L3|G9|GA17|CS0|Pts6|Ballon10.5
+VINAYAK|UNTOUCHABLES FC|P2 W1 D0 L1|G5|GA4|CS1|Pts3|Ballon6.5
 HISHAM|UNTOUCHABLES FC|P3 W0 D1 L2|G6|GA9|CS0|Pts1|Ballon4
-ZAHRAN|UNTOUCHABLES FC|P4 W1 D1 L2|G10|GA7|CS1|Pts4|Ballon10
-DAANI|UNTOUCHABLES FC|P2 W0 D0 L2|G1|GA5|CS0|Pts0|Ballon0.5
-YAHYA|UNTOUCHABLES FC|P3 W0 D1 L2|G2|GA9|CS0|Pts1|Ballon2
-SREEHARI|UNTOUCHABLES FC|P3 W3 D0 L0|G12|GA5|CS1|Pts9|Ballon16
+ZAHRAN|UNTOUCHABLES FC|P5 W2 D1 L2|G14|GA9|CS1|Pts7|Ballon15
+DAANI|UNTOUCHABLES FC|P3 W0 D0 L3|G1|GA12|CS0|Pts0|Ballon0.5
+YAHYA|UNTOUCHABLES FC|P4 W1 D1 L2|G3|GA9|CS1|Pts4|Ballon6.5
+SREEHARI|UNTOUCHABLES FC|P4 W4 D0 L0|G16|GA8|CS1|Pts12|Ballon21
 MUHAMMAD|UNTOUCHABLES FC|P4 W1 D0 L3|G4|GA13|CS0|Pts3|Ballon5
-RAMZAN|UNTOUCHABLES FC|P4 W2 D0 L2|G10|GA10|CS1|Pts6|Ballon12
+RAMZAN|UNTOUCHABLES FC|P5 W3 D0 L2|G12|GA10|CS2|Pts9|Ballon17
 ZORO|UNTOUCHABLES FC|P4 W0 D0 L4|G4|GA11|CS0|Pts0|Ballon2
-HYDI|UNTOUCHABLES FC|P3 W1 D2 L0|G4|GA1|CS2|Pts5|Ballon9
-AYMAN|UNTOUCHABLES FC|P3 W1 D1 L1|G5|GA5|CS1|Pts4|Ballon7.5
-SHADHUSS|UNTOUCHABLES FC|P2 W0 D0 L2|G2|GA4|CS0|Pts0|Ballon1
-SHEBIN|MIGHTY KINGS|P2 W1 D0 L1|G6|GA4|CS1|Pts3|Ballon7
-NIRANJ|MIGHTY KINGS|P4 W2 D2 L0|G6|GA4|CS1|Pts8|Ballon12
-ADITH|MIGHTY KINGS|P2 W0 D0 L2|G0|GA7|CS0|Pts0|Ballon0
-LOKI|MIGHTY KINGS|P4 W1 D2 L1|G4|GA3|CS2|Pts5|Ballon9
+HYDI|UNTOUCHABLES FC|P4 W2 D2 L0|G7|GA3|CS2|Pts8|Ballon13.5
+AYMAN|UNTOUCHABLES FC|P4 W2 D1 L1|G7|GA5|CS2|Pts7|Ballon12.5
+SHADHUSS|UNTOUCHABLES FC|P3 W0 D0 L3|G4|GA7|CS0|Pts0|Ballon2
+SHEBIN|MIGHTY KINGS|P3 W1 D1 L1|G7|GA5|CS1|Pts4|Ballon8.5
+NIRANJ|MIGHTY KINGS|P5 W2 D3 L0|G9|GA7|CS1|Pts9|Ballon14.5
+ADITH|MIGHTY KINGS|P3 W0 D1 L2|G1|GA8|CS0|Pts1|Ballon1.5
+LOKI|MIGHTY KINGS|P5 W2 D2 L1|G7|GA4|CS2|Pts8|Ballon13.5
 RAJVA|MIGHTY KINGS|P4 W1 D1 L2|G7|GA12|CS0|Pts4|Ballon7.5
-MAHFIN|MIGHTY KINGS|P0 W0 D0 L0|G0|GA0|CS0|Pts0|Ballon0
-MAXPHILL|MIGHTY KINGS|P4 W2 D1 L1|G11|GA9|CS0|Pts7|Ballon12.5
+MAHFIN|MIGHTY KINGS|P1 W0 D0 L1|G1|GA2|CS0|Pts0|Ballon0.5
+MAXPHILL|MIGHTY KINGS|P5 W3 D1 L1|G15|GA11|CS0|Pts10|Ballon17.5
 EALIAS|MIGHTY KINGS|P1 W0 D0 L1|G1|GA2|CS0|Pts0|Ballon0.5
-SUNOJ|MIGHTY KINGS|P3 W2 D0 L1|G5|GA5|CS1|Pts6|Ballon9.5
+SUNOJ|MIGHTY KINGS|P4 W3 D0 L1|G8|GA6|CS1|Pts9|Ballon14
 BIGCHILL|MIGHTY KINGS|P4 W0 D2 L2|G6|GA11|CS0|Pts2|Ballon5
-ANANDHU|MIGHTY KINGS|P4 W2 D1 L1|G9|GA3|CS2|Pts7|Ballon13.5
-BILUU|MIGHTY KINGS|P4 W1 D1 L2|G8|GA8|CS0|Pts4|Ballon8`;
+ANANDHU|MIGHTY KINGS|P5 W2 D2 L1|G11|GA5|CS2|Pts8|Ballon15.5
+BILUU|MIGHTY KINGS|P5 W2 D1 L2|G9|GA8|CS1|Pts7|Ballon12.5`;
 const statNum = (s) => Number(s.replace(/[^0-9.]/g, "")) || 0;
 const PLAYERS = S22_RAW.trim().split(`
 `).map((line) => {
@@ -280,9 +282,8 @@ function App() {
   const [menu, setMenu] = useState(false);
   const [splash, setSplash] = useState(true);
   const go = (v) => {
-    setView(v);
     setMenu(false);
-    window.scrollTo({ top: 0 });
+    setTimeout(() => { setView(v); window.scrollTo({ top: 0 }); }, 60);
   };
   useEffect(() => {
     const t = setTimeout(() => setSplash(false), 1600);
@@ -660,7 +661,7 @@ function Drawer({ go, close, view }) {
       }, undefined, false, undefined, this) }
     ] },
     { heading: "Hall of Fame", items: [
-      { v: "ballonTeam", label: "Ballon d'Or — Team", sub: "Season 22 · APRU leads · 21.5", icon: jsxDEV(Star, {
+      { v: "ballonTeam", label: "Ballon d'Or — Team", sub: "Season 22 · PSM CARLO leads · 26", icon: jsxDEV(Star, {
         size: 24
       }, undefined, false, undefined, this) },
       { v: "ballonSolo", label: "Ballon d'Or — Solo", sub: "Separate award", icon: jsxDEV(Star, {
@@ -671,10 +672,10 @@ function Drawer({ go, close, view }) {
       }, undefined, false, undefined, this) }
     ] },
     { heading: "All-Time", items: [
-      { v: "scorers", label: "Top Scorers", sub: "Season 22 · HADIN leads on 16", icon: jsxDEV(Target, {
+      { v: "scorers", label: "Top Scorers", sub: "Season 22 · HADIN leads on 20", icon: jsxDEV(Target, {
         size: 24
       }, undefined, false, undefined, this) },
-      { v: "best", label: "Best Player", sub: "Season 22 · six players on 12 pts", icon: jsxDEV(Sparkles, {
+      { v: "best", label: "Best Player", sub: "Season 22 · two players on 15 pts", icon: jsxDEV(Sparkles, {
         size: 24
       }, undefined, false, undefined, this) },
       { v: "trophies", label: "Player Trophies", sub: "Zero Mercy · S21 champions", icon: jsxDEV(Trophy, {
@@ -705,7 +706,7 @@ function Drawer({ go, close, view }) {
       { v: "clean", label: "Clean Sheet", sub: "Season 22 · all 120 ranked", icon: jsxDEV(Hand, {
         size: 24
       }, undefined, false, undefined, this) },
-      { v: "ballonTeam", label: "Ballon d'Or", sub: "Season 22 · APRU leads · 21.5", icon: jsxDEV(Star, {
+      { v: "ballonTeam", label: "Ballon d'Or", sub: "Season 22 · PSM CARLO leads · 26", icon: jsxDEV(Star, {
         size: 24
       }, undefined, false, undefined, this) }
     ] },
@@ -1029,7 +1030,7 @@ function Home({ go }) {
                   }, undefined, true, undefined, this),
                   jsxDEV("span", {
                     className: "mt-2 block text-sm text-[var(--muted)]",
-                    children: "120 players. GRIM REAPERS lead the table on 10 points."
+                    children: "120 players. GRIM REAPERS lead the table on 13 points."
                   }, undefined, false, undefined, this),
                   jsxDEV("span", {
                     className: "mt-5 inline-flex items-center gap-2 font-extrabold text-[var(--gold)]",
@@ -1372,9 +1373,9 @@ function QuickCard({ icon, title, sub, onClick, className = "" }) {
 function FunFacts() {
   const facts = [
     `Solo Tour is live now — 100 players in a group + knockout format.`,
-    `GRIM REAPERS lead Season 22 on 10 points, ahead of TM VENGEANCE and ZORROX FC on goal difference.`,
+    `GRIM REAPERS and TM VENGEANCE lead Season 22 on 13 points, GRIM REAPERS ahead on goal difference.`,
     `HADIN is the Season 22 top scorer so far with 16 goals.`,
-    `APRU leads the Team Tour Ballon d'Or on 21.5 points, and 12 players are tied at the top of the clean sheets on 2 each.`,
+    `PSM CARLO leads the Team Tour Ballon d'Or on 26 points, and 12 players are tied at the top of the clean sheets on 2 each.`,
     `Season 22 Team Tour has 10 teams and 120 players.`,
     `Zero Mercy are the reigning champions from Season 21.`,
     `Solo Tour: each player plays 6 group matches. Top 16 go straight to the Round of 32, ranks 17 to 48 play a qualifying match. Win 3 points, draw 1, loss 0.`,
@@ -2009,13 +2010,13 @@ function AchievementsPage() {
     { name: "Champion", desc: "Win a Team Tour season", holder: "Zero Mercy · Season 21", icon: jsxDEV(Trophy, {
       size: 22
     }, undefined, false, undefined, this) },
-    { name: "Table Topper", desc: "Lead the Season 22 table", holder: "GRIM REAPERS · 10 pts", icon: jsxDEV(Flag, {
+    { name: "Table Topper", desc: "Lead the Season 22 table", holder: "GRIM REAPERS · 13 pts", icon: jsxDEV(Flag, {
       size: 22
     }, undefined, false, undefined, this) },
     { name: "Goal Machine", desc: "Most team goals in Season 22", holder: "To be announced", icon: jsxDEV(Target, {
       size: 22
     }, undefined, false, undefined, this) },
-    { name: "Golden Boot", desc: "Top scorer of a season", holder: "HADIN leads · 16 goals", icon: jsxDEV(Footprints, {
+    { name: "Golden Boot", desc: "Top scorer of a season", holder: "HADIN leads · 20 goals", icon: jsxDEV(Footprints, {
       size: 22
     }, undefined, false, undefined, this) },
     { name: "Golden Ball", desc: "Best player of a season", holder: "Six players tied · 12 pts", icon: jsxDEV(CircleDot, {
@@ -2084,7 +2085,7 @@ function AchievementsPage() {
 function TeamTour({ go }) {
   const [openTeam, setOpenTeam] = useState(null);
   const awards = [
-    { v: "boot", title: "Golden Boot", detail: "HADIN leads · 16 goals", icon: jsxDEV(Footprints, {
+    { v: "boot", title: "Golden Boot", detail: "HADIN leads · 20 goals", icon: jsxDEV(Footprints, {
       size: 24
     }, undefined, false, undefined, this) },
     { v: "ball", title: "Golden Ball", detail: "Six players tied · 12 pts", icon: jsxDEV(CircleDot, {
@@ -2093,7 +2094,7 @@ function TeamTour({ go }) {
     { v: "clean", title: "Clean Sheet", detail: "12 players tied · 2 CS · all 120 ranked", icon: jsxDEV(Hand, {
       size: 24
     }, undefined, false, undefined, this) },
-    { v: "ballonTeam", title: "Ballon d'Or", detail: "APRU leads · 21.5 pts", icon: jsxDEV(Star, {
+    { v: "ballonTeam", title: "Ballon d'Or", detail: "PSM CARLO leads · 26 pts", icon: jsxDEV(Star, {
       size: 24
     }, undefined, false, undefined, this) }
   ];
@@ -2154,7 +2155,7 @@ function TeamTour({ go }) {
       }, undefined, false, undefined, this),
       jsxDEV("p", {
         className: "mt-3 text-sm text-[var(--muted)]",
-        children: "GRIM REAPERS, TM VENGEANCE and ZORROX FC are level on 10 points — goal difference separates them."
+        children: "GRIM REAPERS and TM VENGEANCE are level on 13 points — goal difference separates them."
       }, undefined, false, undefined, this),
       jsxDEV("h2", {
         className: "display mt-8 text-xl",
@@ -2994,4 +2995,4 @@ function AdminsPage({ go }) {
   }, undefined, true, undefined, this);
 }
 ReactDOM.createRoot(document.getElementById("root")).render(jsxDEV(App, {}, undefined, false, undefined, this));
-</script><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>
+</script><script>(async()=>{try{if('caches' in window && !localStorage.getItem('pw-cache-md5')){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));localStorage.setItem('pw-cache-md5','1');}if('serviceWorker' in navigator)await navigator.serviceWorker.register('sw.js?v=md5-20261227');}catch(e){}})();</script></body></html>
