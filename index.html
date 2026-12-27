@@ -254,6 +254,7 @@ const PLAYERS = S22_RAW.trim().split(`
 });
 const statOf = (name, team) => PLAYERS.find((s) => s.name === name && s.team === team);
 const ranked = (key) => [...PLAYERS].sort((a, b) => b[key] - a[key] || b.ballon - a.ballon || b.goals - a.goals || b.pts - a.pts || a.name.localeCompare(b.name));
+const leadLine = (key, unit) => { const mx = Math.max(...PLAYERS.map((p) => p[key])); const tied = PLAYERS.filter((p) => p[key] === mx); const val = unit ? `${mx} ${unit}` : `${mx}`; return tied.length === 1 ? `${tied[0].name} leads · ${val}` : tied.length === 2 ? `Two players tied · ${val}` : `${tied.length} players tied · ${val}`; };
 const statEntry = (s, value) => ({
   id: `${s.team}-${s.name}`,
   name: s.name,
@@ -540,7 +541,7 @@ function App() {
             icon: jsxDEV(Hand, {}, undefined, false, undefined, this),
             entries: CLEAN_SHEETS,
             empty: "Clean sheet leaders will be listed here once they are announced.",
-            note: "12 players are tied at the top on 2 clean sheets. Everyone else is ranked below them, down to 120."
+            note: leadLine("cs", "clean sheets") + ". Everyone else is ranked below them, down to 120."
           }, undefined, false, undefined, this),
           view === "extras" && jsxDEV(ExtrasPage, {}, undefined, false, undefined, this),
           view === "admins" && jsxDEV(AdminsPage, {
@@ -685,7 +686,7 @@ function Drawer({ go, close, view }) {
 {items:[{ v: "home", label: "Home", sub: "Solo Tour live now", icon: jsxDEV(HomeIcon,{size:24},undefined,false,undefined,this) },{ v: "database", label: "Pes World Database", sub: "All 120 S22 players", icon: jsxDEV(Database,{size:24},undefined,false,undefined,this) },{ v: "compare", label: "Compare", sub: "Two players, head to head", icon: jsxDEV(GitCompareArrows,{size:24},undefined,false,undefined,this) }]},
 {heading:"Tournaments",items:[{ v: "solo", label: "Solo Tour", sub: "Live now · 100 players · Group + Knockout", icon: jsxDEV(User,{size:24},undefined,false,undefined,this) },{ v: "team", label: "Team Tour", sub: "Season 22 · 10 teams", icon: jsxDEV(Users,{size:24},undefined,false,undefined,this) }]},
 {heading:"Solo Tour Awards",items:[{ v: "soloBoot", label: "Golden Boot", sub: leader("gf"," goals"), icon: jsxDEV(Footprints,{size:24},undefined,false,undefined,this) },{ v: "soloBest", label: "Best Player", sub: leader("pts"," pts"), icon: jsxDEV(Sparkles,{size:24},undefined,false,undefined,this) },{ v: "soloClean", label: "Clean Sheet", sub: leader("cs"," CS"), icon: jsxDEV(Hand,{size:24},undefined,false,undefined,this) },{ v: "ballonSolo", label: "Ballon d'Or", sub: leader("ballon",""), icon: jsxDEV(Star,{size:24},undefined,false,undefined,this) }]},
-{heading:"Team Tour Awards",items:[{ v: "boot", label: "Golden Boot", sub: "Season 22 scoring race", icon: jsxDEV(Footprints,{size:24},undefined,false,undefined,this) },{ v: "ball", label: "Golden Ball", sub: "Season 22 best player race", icon: jsxDEV(CircleDot,{size:24},undefined,false,undefined,this) },{ v: "clean", label: "Clean Sheet", sub: "Season 22 · all 120 ranked", icon: jsxDEV(Hand,{size:24},undefined,false,undefined,this) },{ v: "ballonTeam", label: "Ballon d'Or", sub: "Season 22 · PSM CARLO leads · 26", icon: jsxDEV(Star,{size:24},undefined,false,undefined,this) }]},
+{heading:"Team Tour Awards",items:[{ v: "boot", label: "Golden Boot", sub: "Season 22 scoring race", icon: jsxDEV(Footprints,{size:24},undefined,false,undefined,this) },{ v: "ball", label: "Golden Ball", sub: "Season 22 best player race", icon: jsxDEV(CircleDot,{size:24},undefined,false,undefined,this) },{ v: "clean", label: "Clean Sheet", sub: "Season 22 · all 120 ranked", icon: jsxDEV(Hand,{size:24},undefined,false,undefined,this) },{ v: "ballonTeam", label: "Ballon d'Or", sub: "Season 22 · " + leadLine("ballon", ""), icon: jsxDEV(Star,{size:24},undefined,false,undefined,this) }]},
 {heading:"Hall of Fame",items:[{ v: "trophies", label: "Player Trophies", sub: "Zero Mercy · S21 champions", icon: jsxDEV(Trophy,{size:24},undefined,false,undefined,this) },{ v: "manager", label: "Manager Trophies", sub: "Titles by manager", icon: jsxDEV(Flag,{size:24},undefined,false,undefined,this) }]},
 {heading:"Extras",items:[{ v: "admins", label: "Meet the Admins", sub: "Admins · Rules · Joining", icon: jsxDEV(Shield,{size:24},undefined,false,undefined,this) }]}
   ];
@@ -986,7 +987,7 @@ function Home({ go }) {
                   }, undefined, true, undefined, this),
                   jsxDEV("span", {
                     className: "mt-2 block text-sm text-[var(--muted)]",
-                    children: "120 players. GRIM REAPERS lead the table on 13 points."
+                    children: `120 players. ${STANDINGS[0].team} lead the table on ${STANDINGS[0].pts} points.`
                   }, undefined, false, undefined, this),
                   jsxDEV("span", {
                     className: "mt-5 inline-flex items-center gap-2 font-extrabold text-[var(--gold)]",
@@ -1329,9 +1330,9 @@ function QuickCard({ icon, title, sub, onClick, className = "" }) {
 function FunFacts() {
   const facts = [
     `Solo Tour is live now — 100 players in a group + knockout format.`,
-    `GRIM REAPERS and TM VENGEANCE lead Season 22 on 13 points, GRIM REAPERS ahead on goal difference.`,
-    `HADIN is the Season 22 top scorer so far with 16 goals.`,
-    `PSM CARLO leads the Team Tour Ballon d'Or on 26 points, and 12 players are tied at the top of the clean sheets on 2 each.`,
+    `${STANDINGS[0].team} lead Season 22 on ${STANDINGS[0].pts} points.`,
+    `Season 22 Golden Boot: ${leadLine("goals", "goals")}.`,
+    `Team Tour Ballon d'Or: ${leadLine("ballon", "points")}. Clean sheets: ${leadLine("cs", "each")}.`,
     `Season 22 Team Tour has 10 teams and 120 players.`,
     `Zero Mercy are the reigning champions from Season 21.`,
     `Solo Tour: each player plays 6 group matches. Top 16 go straight to the Round of 32, ranks 17 to 48 play a qualifying match. Win 3 points, draw 1, loss 0.`,
@@ -1991,16 +1992,16 @@ function AchievementsPage() {
 function TeamTour({ go }) {
   const [openTeam, setOpenTeam] = useState(null);
   const awards = [
-    { v: "boot", title: "Golden Boot", detail: "HADIN leads · 20 goals", icon: jsxDEV(Footprints, {
+    { v: "boot", title: "Golden Boot", detail: leadLine("goals", "goals"), icon: jsxDEV(Footprints, {
       size: 24
     }, undefined, false, undefined, this) },
-    { v: "ball", title: "Golden Ball", detail: "Two players tied · 15 pts", icon: jsxDEV(CircleDot, {
+    { v: "ball", title: "Golden Ball", detail: leadLine("pts", "pts"), icon: jsxDEV(CircleDot, {
       size: 24
     }, undefined, false, undefined, this) },
-    { v: "clean", title: "Clean Sheet", detail: "12 players tied · 2 CS · all 120 ranked", icon: jsxDEV(Hand, {
+    { v: "clean", title: "Clean Sheet", detail: leadLine("cs", "CS") + " · all 120 ranked", icon: jsxDEV(Hand, {
       size: 24
     }, undefined, false, undefined, this) },
-    { v: "ballonTeam", title: "Ballon d'Or", detail: "PSM CARLO leads · 26 pts", icon: jsxDEV(Star, {
+    { v: "ballonTeam", title: "Ballon d'Or", detail: leadLine("ballon", "pts"), icon: jsxDEV(Star, {
       size: 24
     }, undefined, false, undefined, this) }
   ];
@@ -2061,7 +2062,7 @@ function TeamTour({ go }) {
       }, undefined, false, undefined, this),
       jsxDEV("p", {
         className: "mt-3 text-sm text-[var(--muted)]",
-        children: "GRIM REAPERS and TM VENGEANCE are level on 13 points — goal difference separates them."
+        children: STANDINGS[0].pts === STANDINGS[1].pts ? `${STANDINGS[0].team} and ${STANDINGS[1].team} are level on ${STANDINGS[0].pts} points — goal difference separates them.` : `${STANDINGS[0].team} lead the table on ${STANDINGS[0].pts} points.`
       }, undefined, false, undefined, this),
       jsxDEV("h2", {
         className: "display mt-8 text-xl",
