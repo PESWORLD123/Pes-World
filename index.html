@@ -3020,10 +3020,10 @@ d.querySelector("#pw-login").onclick=async()=>{const pw=d.querySelector("#pw-pas
 for(const email of ["adhil@pesworld.com","busthan@pesworld.com"]){try{const r=await fetch(URL_+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password:pw})});const j=await r.json();if(r.ok&&j.access_token){token=j.access_token;uid=j.user.id;sessionStorage.setItem("pw_token",token);sessionStorage.setItem("pw_uid",uid);await panel();return}}catch(e){}}
 m.textContent="Wrong password."};}
 async function panel(){await loadState();try{const a=await api("/rest/v1/admins?user_id=eq."+uid+"&select=role");if(!a.length)throw 0;isOwner=a[0].role==="owner"}catch(e){loginPage("This account is not an admin.");return}
-let rows=FIX.map((f,i)=>{const s=state.scores[i+1]||["",""];return '<div class="pw-card"><div style="color:#e8b923;font-size:12px;font-weight:800">MATCH '+(i+1)+'</div><div class="pw-row"><span class="pw-name pw-right">'+f[0]+'</span><input class="pw-in" id="a'+i+'" type="number" min="0" value="'+s[0]+'"><b>–</b><input class="pw-in" id="b'+i+'" type="number" min="0" value="'+s[1]+'"><span class="pw-name">'+f[1]+'</span></div><button class="pw-btn" style="width:100%;margin-top:10px" data-save="'+i+'">Save Score</button></div>'}).join("");
-const d=ov('<div class="pw-row"><button class="pw-ghost" id="pw-back">← Back</button><button class="pw-ghost" id="pw-out">Logout</button></div><h1 style="font-size:42px;margin:24px 0 4px">Admin <span style="color:#e8b923">Panel</span></h1><p style="color:#aaa">Solo Tour · Matchday 1 · Score editing only</p><button class="pw-ghost" id="pw-hist">History</button><div id="pw-list">'+rows+"</div>");
+let rows=FIX.map((f,i)=>{const s=state.scores[i+1]||["",""];return '<div class="pw-card" data-search="'+(f[0]+' '+f[1]).toLowerCase()+'"><div style="color:#e8b923;font-size:12px;font-weight:800">MATCH '+(i+1)+'</div><div class="pw-row"><span class="pw-name pw-right">'+f[0]+'</span><input class="pw-in" id="a'+i+'" type="number" min="0" value="'+s[0]+'"><b>–</b><input class="pw-in" id="b'+i+'" type="number" min="0" value="'+s[1]+'"><span class="pw-name">'+f[1]+'</span></div><button class="pw-btn" style="width:100%;margin-top:10px" data-save="'+i+'">Save Score</button></div>'}).join("");
+const d=ov('<div class="pw-row"><button class="pw-ghost" id="pw-back">← Back</button><button class="pw-ghost" id="pw-out">Logout</button></div><h1 style="font-size:42px;margin:24px 0 4px">Admin <span style="color:#e8b923">Panel</span></h1><p style="color:#aaa">Solo Tour · Matchday 1 · Score editing only</p><button class="pw-ghost" id="pw-hist">History</button><input class="pw-pass" id="pw-search" placeholder="🔍 Search player..." style="margin-top:14px"><div id="pw-list">'+rows+"</div>");
 d.querySelector("#pw-back").onclick=closeOv;d.querySelector("#pw-out").onclick=()=>{token="";uid="";sessionStorage.clear();closeOv()};
-d.querySelector("#pw-hist").onclick=historyPage;
+d.querySelector("#pw-hist").onclick=historyPage;d.querySelector("#pw-search").oninput=e=>{const q=e.target.value.trim().toLowerCase();d.querySelectorAll("[data-search]").forEach(c=>c.style.display=c.dataset.search.includes(q)?"":"none")};
 d.querySelectorAll("[data-save]").forEach(btn=>btn.onclick=async()=>{const i=+btn.dataset.save,a=d.querySelector("#a"+i).value,b=d.querySelector("#b"+i).value;
 if(a===""||b===""){alert("Enter both scores.");return}
 if(!confirm("Publish this score?\n\n"+FIX[i][0]+" "+a+" – "+b+" "+FIX[i][1]))return;
@@ -3038,6 +3038,20 @@ d.querySelectorAll("[data-undo]").forEach(btn=>btn.onclick=async()=>{const x=h.f
 try{await api("/rest/v1/site_state?id=eq.solo",{method:"PATCH",body:JSON.stringify({data:x.before_data||{scores:{}},updated_by:uid})});
 await api("/rest/v1/history?id=eq."+x.id,{method:"PATCH",body:JSON.stringify({undone_at:new Date().toISOString()})});historyPage()}catch(e){alert("Undo failed: "+e.message)}});}
 function addLock(){const h=document.querySelector("header .ml-auto");if(!h||document.getElementById("pw-lock"))return;const b=document.createElement("button");b.id="pw-lock";b.setAttribute("aria-label","Admin login");b.className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)]";b.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';b.onclick=()=>token?panel():loginPage();h.appendChild(b)}
-new MutationObserver(addLock).observe(document.body,{childList:true,subtree:true});addLock();loadState();
+
+function addFixtures(){
+ if(document.getElementById("pw-fixtures"))return;
+ const inp=document.querySelector('input[placeholder="Search a Solo Tour player..."]');
+ if(!inp)return;
+ const anchor=inp.closest("label")||inp;
+ const sec=document.createElement("section");sec.id="pw-fixtures";
+ sec.style.cssText="margin:28px 0 8px";
+ let rows=FIX.map((f,i)=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px"><span style="flex:1;text-align:right;font-weight:700">'+f[0]+'</span><span style="color:#e8b923;font-weight:800">vs</span><span style="flex:1;font-weight:700">'+f[1]+'</span></div>').join("");
+ let mds='<details style="background:#111;border:1px solid rgba(232,185,35,.45);border-radius:16px;margin:10px 0;overflow:hidden"><summary style="padding:16px;font-weight:800;cursor:pointer;list-style:none">Matchday 1 <span style="color:#e8b923;float:right">50 Fixtures ▾</span></summary><div>'+rows+'</div></details>';
+ for(let i=2;i<=6;i++)mds+='<details style="background:#111;border:1px solid #2a2a2a;border-radius:16px;margin:10px 0;overflow:hidden"><summary style="padding:16px;font-weight:800;cursor:pointer;list-style:none">Matchday '+i+' <span style="color:#888;float:right">Coming Soon ▾</span></summary><p style="padding:0 16px 16px;color:#999;margin:0">Fixtures coming soon.</p></details>';
+ sec.innerHTML='<h2 style="font-size:28px;margin:0 0 4px;text-transform:uppercase">Fixtures</h2><p style="color:#999;margin:0 0 8px">Tap a matchday to show or hide fixtures.</p>'+mds;
+ anchor.parentNode.insertBefore(sec,anchor);
+}
+new MutationObserver(()=>{addLock();addFixtures()}).observe(document.body,{childList:true,subtree:true});addLock();addFixtures();loadState();
 })();
 </script></body></html>
