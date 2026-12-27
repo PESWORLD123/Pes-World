@@ -2318,7 +2318,7 @@ function SoloTour({ go }) {
       jsxDEV("button",{onClick:()=>setFormatOpen(!formatOpen),className:"card mt-6 flex w-full items-center justify-between p-4 text-left font-extrabold",children:["Tour Format",jsxDEV("span",{className:"text-[var(--gold)]",children:formatOpen?"Hide ▴":"Show ▾"},undefined,false,undefined,this)]},undefined,true,undefined,this),
       formatOpen && jsxDEV("section", {
         "aria-label": "PW Solo Tour official format",
-        className: "mt-6 overflow-hidden rounded-3xl border border-[rgba(232,185,35,.55)] bg-[linear-gradient(140deg,#241a04,#101010_65%)] p-5 sm:p-6",
+        className: "mt-3 overflow-hidden rounded-3xl border border-[rgba(232,185,35,.55)] bg-[linear-gradient(140deg,#241a04,#101010_65%)] p-5 sm:p-6",
         children: [
           jsxDEV("div", {
             className: "flex flex-wrap items-center gap-2",
@@ -2960,7 +2960,10 @@ await api("/rest/v1/history?id=eq."+x.id,{method:"PATCH",body:JSON.stringify({un
 function addLock(){const h=document.querySelector("header .ml-auto");if(!h||document.getElementById("pw-lock"))return;const b=document.createElement("button");b.id="pw-lock";b.setAttribute("aria-label","Admin login");b.className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--line)] bg-[var(--surface)]";b.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';b.onclick=async()=>{(refresh&&await refreshSession())||token?panel():loginPage()};h.appendChild(b)}
 
 function addFixtures(){
- if(document.getElementById("pw-fixtures"))return;
+ const fmt=document.querySelector('section[aria-label="PW Solo Tour official format"]');
+ const fbtn=[...document.querySelectorAll("button")].find(b=>b.textContent.trim().startsWith("Tour Format"));
+ const existing=document.getElementById("pw-fixtures");
+ if(existing){const t=fmt||fbtn;if(t&&existing.previousElementSibling!==t)t.after(existing);return;}
  const inp=document.querySelector('input[placeholder*="Search a Solo Tour player"]');
  if(!inp)return;
  const anchor=inp.closest("label")||inp;
@@ -2968,7 +2971,7 @@ function addFixtures(){
  sec.style.cssText="margin:28px 0 8px";
  const tab=window.__pwTab||"fixtures";let mds="";for(let md=1;md<=6;md++){let played=0;let rows=FIXES[md].map((f,i)=>{const sc=state.scores[md===1?i+1:md+"-"+(i+1)];if(sc)played++;if(tab==="results"&&!sc)return "";return '<div style="display:flex;justify-content:space-between;gap:10px;padding:11px 14px;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px"><span style="flex:1;text-align:right;font-weight:700">'+f[0]+'</span><span style="color:#e8b923;font-weight:800">'+(sc?sc[0]+" – "+sc[1]:"vs")+'</span><span style="flex:1;font-weight:700">'+f[1]+'</span></div>'}).join("");if(tab==="results"&&!rows)rows='<p style="padding:14px;color:#999;margin:0">No results yet.</p>';mds+='<details style="background:#111;border:1px solid '+(md===1?'rgba(232,185,35,.45)':'#2a2a2a')+';border-radius:16px;margin:10px 0;overflow:hidden"><summary style="padding:16px;font-weight:800;cursor:pointer;list-style:none">Matchday '+md+' <span style="color:#e8b923;float:right">'+(tab==="results"?played+"/50 Results":'50 Fixtures')+' ▾</span></summary><div>'+rows+'</div></details>'}
  sec.innerHTML='<h2 style="font-size:28px;margin:0 0 4px;text-transform:uppercase">'+(tab==="results"?"Results":"Fixtures")+'</h2><div style="display:flex;gap:8px;margin:10px 0"><button data-pwtab="fixtures" style="flex:1;padding:12px;border-radius:999px;border:1px solid #444;font-weight:800;cursor:pointer;background:'+(tab==="fixtures"?"#e8b923;color:#000":"#111;color:#fff")+'">Fixtures</button><button data-pwtab="results" style="flex:1;padding:12px;border-radius:999px;border:1px solid #444;font-weight:800;cursor:pointer;background:'+(tab==="results"?"#e8b923;color:#000":"#111;color:#fff")+'">Results</button></div><p style="color:#999;margin:0 0 8px">Tap a matchday to show or hide.</p>'+mds;sec.querySelectorAll('[data-pwtab]').forEach(b=>b.onclick=()=>{window.__pwTab=b.dataset.pwtab;sec.remove();addFixtures()});
- anchor.parentNode.insertBefore(sec,anchor);
+ const t2=fmt||fbtn;if(t2)t2.after(sec);else anchor.parentNode.insertBefore(sec,anchor);
 }
 new MutationObserver(()=>{addLock();addFixtures()}).observe(document.body,{childList:true,subtree:true});addLock();addFixtures();loadState();
 })();
