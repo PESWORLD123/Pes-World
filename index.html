@@ -34,10 +34,10 @@ body{background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-
 .splash-in{animation:splash-in .7s cubic-bezier(.32,.72,0,1)}
 @keyframes loadbar{from{width:0}to{width:100%}}
 .loadbar{animation:loadbar 1.5s ease-out forwards}
-html,body{overscroll-behavior-y:none}
 nav[aria-label="Menu"]{height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 </style></head><body><div id="root"></div><script>function jsxDEV(type,props){props=props||{};var children=props.children;var rest={};for(var k in props)if(k!=="children")rest[k]=props[k];return React.createElement(type,rest,children);}
 const { useEffect, useRef, useState } = React;
+const Fragment_8vg9x3sq = React.Fragment;
 const Icon = ({ size = 18, className = "" }) => jsxDEV("span", {
   className,
   style: { display: "inline-block", width: size, height: size, lineHeight: size + "px", textAlign: "center" },
@@ -2019,7 +2019,7 @@ function AchievementsPage() {
     { name: "Golden Boot", desc: "Top scorer of a season", holder: "HADIN leads · 20 goals", icon: jsxDEV(Footprints, {
       size: 22
     }, undefined, false, undefined, this) },
-    { name: "Golden Ball", desc: "Best player of a season", holder: "Six players tied · 12 pts", icon: jsxDEV(CircleDot, {
+    { name: "Golden Ball", desc: "Best player of a season", holder: "Two players tied · 15 pts", icon: jsxDEV(CircleDot, {
       size: 22
     }, undefined, false, undefined, this) },
     { name: "Clean Sheet", desc: "Best defensive record", holder: "12 players tied · 2 CS", icon: jsxDEV(Hand, {
@@ -2088,7 +2088,7 @@ function TeamTour({ go }) {
     { v: "boot", title: "Golden Boot", detail: "HADIN leads · 20 goals", icon: jsxDEV(Footprints, {
       size: 24
     }, undefined, false, undefined, this) },
-    { v: "ball", title: "Golden Ball", detail: "Six players tied · 12 pts", icon: jsxDEV(CircleDot, {
+    { v: "ball", title: "Golden Ball", detail: "Two players tied · 15 pts", icon: jsxDEV(CircleDot, {
       size: 24
     }, undefined, false, undefined, this) },
     { v: "clean", title: "Clean Sheet", detail: "12 players tied · 2 CS · all 120 ranked", icon: jsxDEV(Hand, {
@@ -2103,7 +2103,7 @@ function TeamTour({ go }) {
       jsxDEV(PageHead, {
         white: "Team Tour",
         gold: "S22",
-        sub: "Season 22 · live · 20 matches played"
+        sub: "Season 22 · live · 25 matches played"
       }, undefined, false, undefined, this),
       jsxDEV("section", {
         "aria-label": "Top three",
