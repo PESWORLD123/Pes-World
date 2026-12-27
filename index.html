@@ -268,7 +268,7 @@ const TITLES = {
   compare: "Compare",
   ballonTeam: "Team Tour Ballon d'Or",
   ballonSolo: "Solo Tour Ballon d'Or",
-  achievements: "Achievements",
+  achievements: "Records",
   scorers: "Top Scorers",
   best: "Best Player",
   trophies: "Player Trophies",
@@ -671,89 +671,12 @@ function Drawer({ go, close, view }) {
     return ()=>clearTimeout(t);
   },[view]);
   const groups = [
-    { items: [
-      { v: "home", label: "Home", sub: "Solo Tour live now", icon: jsxDEV(HomeIcon, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "database", label: "Pes World Database", sub: "All 120 S22 players", icon: jsxDEV(Database, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "compare", label: "Compare", sub: "Two players, head to head", icon: jsxDEV(GitCompareArrows, {
-        size: 24
-      }, undefined, false, undefined, this) }
-    ] },
-    { heading: "Hall of Fame", items: [
-      { v: "ballonTeam", label: "Ballon d'Or — Team", sub: "Season 22 · PSM CARLO leads · 26", icon: jsxDEV(Star, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "ballonSolo", label: "Ballon d'Or — Solo", sub: "Separate award", icon: jsxDEV(Star, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "achievements", label: "Achievements", sub: "Badges to unlock", icon: jsxDEV(Medal, {
-        size: 24
-      }, undefined, false, undefined, this) }
-    ] },
-    { heading: "All-Time", items: [
-      { v: "scorers", label: "Top Scorers", sub: "Season 22 · HADIN leads on 20", icon: jsxDEV(Target, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "best", label: "Best Player", sub: "Season 22 · two players on 15 pts", icon: jsxDEV(Sparkles, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "trophies", label: "Player Trophies", sub: "Zero Mercy · S21 champions", icon: jsxDEV(Trophy, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "runners", label: "Runner-Ups", sub: "Finals reached", icon: jsxDEV(Medal, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "manager", label: "Manager Trophies", sub: "Titles by manager", icon: jsxDEV(Flag, {
-        size: 24
-      }, undefined, false, undefined, this) }
-    ] },
-    { heading: "Tournaments", items: [
-      { v: "solo", label: "Solo Tour", sub: "Live now · 100 players · Group + Knockout", icon: jsxDEV(User, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "team", label: "Team Tour", sub: "Season 22 · 10 teams", icon: jsxDEV(Users, {
-        size: 24
-      }, undefined, false, undefined, this) }
-    ] },
-    { heading: "Team Tour · Season Awards", items: [
-      { v: "boot", label: "Golden Boot", sub: "Season 22 scoring race", icon: jsxDEV(Footprints, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "ball", label: "Golden Ball", sub: "Season 22 best player race", icon: jsxDEV(CircleDot, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "clean", label: "Clean Sheet", sub: "Season 22 · all 120 ranked", icon: jsxDEV(Hand, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "ballonTeam", label: "Ballon d'Or", sub: "Season 22 · PSM CARLO leads · 26", icon: jsxDEV(Star, {
-        size: 24
-      }, undefined, false, undefined, this) }
-    ] },
-    { heading: "Solo Tour Awards", items: [
-      { v: "soloBoot", label: "Golden Boot", sub: leader("gf"," goals"), icon: jsxDEV(Footprints, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "soloBest", label: "Best Player", sub: leader("pts"," pts"), icon: jsxDEV(Sparkles, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "soloClean", label: "Clean Sheet", sub: leader("cs"," CS"), icon: jsxDEV(Hand, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "ballonSolo", label: "Ballon d'Or", sub: leader("ballon",""), icon: jsxDEV(Star, {
-        size: 24
-      }, undefined, false, undefined, this) }
-    ] },
-    { heading: "Extras", items: [
-      { v: "extras", label: "Fun Facts & More", sub: "Side quests · Mini games", icon: jsxDEV(Gamepad2, {
-        size: 24
-      }, undefined, false, undefined, this) },
-      { v: "admins", label: "Meet the Admins", sub: "Admins · Rules · Joining", icon: jsxDEV(Shield, {
-        size: 24
-      }, undefined, false, undefined, this) }
-    ] }
+{items:[{ v: "home", label: "Home", sub: "Solo Tour live now", icon: jsxDEV(HomeIcon,{size:24},undefined,false,undefined,this) },{ v: "database", label: "Pes World Database", sub: "All 120 S22 players", icon: jsxDEV(Database,{size:24},undefined,false,undefined,this) },{ v: "compare", label: "Compare", sub: "Two players, head to head", icon: jsxDEV(GitCompareArrows,{size:24},undefined,false,undefined,this) }]},
+{heading:"Tournaments",items:[{ v: "solo", label: "Solo Tour", sub: "Live now · 100 players · Group + Knockout", icon: jsxDEV(User,{size:24},undefined,false,undefined,this) },{ v: "team", label: "Team Tour", sub: "Season 22 · 10 teams", icon: jsxDEV(Users,{size:24},undefined,false,undefined,this) }]},
+{heading:"Solo Tour Awards",items:[{ v: "soloBoot", label: "Golden Boot", sub: leader("gf"," goals"), icon: jsxDEV(Footprints,{size:24},undefined,false,undefined,this) },{ v: "soloBest", label: "Best Player", sub: leader("pts"," pts"), icon: jsxDEV(Sparkles,{size:24},undefined,false,undefined,this) },{ v: "soloClean", label: "Clean Sheet", sub: leader("cs"," CS"), icon: jsxDEV(Hand,{size:24},undefined,false,undefined,this) },{ v: "ballonSolo", label: "Ballon d'Or", sub: leader("ballon",""), icon: jsxDEV(Star,{size:24},undefined,false,undefined,this) }]},
+{heading:"Team Tour Awards",items:[{ v: "boot", label: "Golden Boot", sub: "Season 22 scoring race", icon: jsxDEV(Footprints,{size:24},undefined,false,undefined,this) },{ v: "ball", label: "Golden Ball", sub: "Season 22 best player race", icon: jsxDEV(CircleDot,{size:24},undefined,false,undefined,this) },{ v: "clean", label: "Clean Sheet", sub: "Season 22 · all 120 ranked", icon: jsxDEV(Hand,{size:24},undefined,false,undefined,this) },{ v: "ballonTeam", label: "Ballon d'Or", sub: "Season 22 · PSM CARLO leads · 26", icon: jsxDEV(Star,{size:24},undefined,false,undefined,this) }]},
+{heading:"Hall of Fame",items:[{ v: "trophies", label: "Player Trophies", sub: "Zero Mercy · S21 champions", icon: jsxDEV(Trophy,{size:24},undefined,false,undefined,this) },{ v: "manager", label: "Manager Trophies", sub: "Titles by manager", icon: jsxDEV(Flag,{size:24},undefined,false,undefined,this) },{ v: "achievements", label: "Records", sub: "All-Time · Matchday records", icon: jsxDEV(Medal,{size:24},undefined,false,undefined,this) }]},
+{heading:"Extras",items:[{ v: "admins", label: "Meet the Admins", sub: "Admins · Rules · Joining", icon: jsxDEV(Shield,{size:24},undefined,false,undefined,this) }]}
   ];
   return jsxDEV("div", {
     className: "fixed inset-0 z-50 flex",
@@ -2025,86 +1948,35 @@ function BallonPage({ tour, go }) {
   }, undefined, false, undefined, this);
 }
 function AchievementsPage() {
-  const [query, setQuery] = useState("");
-  const badges = [
-    { name: "Founder", desc: "Founded Pes World", holder: FOUNDER, icon: jsxDEV(Crown, {
-      size: 22
-    }, undefined, false, undefined, this) },
-    { name: "Champion", desc: "Win a Team Tour season", holder: "Zero Mercy · Season 21", icon: jsxDEV(Trophy, {
-      size: 22
-    }, undefined, false, undefined, this) },
-    { name: "Table Topper", desc: "Lead the Season 22 table", holder: "GRIM REAPERS · 13 pts", icon: jsxDEV(Flag, {
-      size: 22
-    }, undefined, false, undefined, this) },
-    { name: "Goal Machine", desc: "Most team goals in Season 22", holder: "To be announced", icon: jsxDEV(Target, {
-      size: 22
-    }, undefined, false, undefined, this) },
-    { name: "Golden Boot", desc: "Top scorer of a season", holder: "HADIN leads · 20 goals", icon: jsxDEV(Footprints, {
-      size: 22
-    }, undefined, false, undefined, this) },
-    { name: "Golden Ball", desc: "Best player of a season", holder: "Two players tied · 15 pts", icon: jsxDEV(CircleDot, {
-      size: 22
-    }, undefined, false, undefined, this) },
-    { name: "Clean Sheet", desc: "Best defensive record", holder: "12 players tied · 2 CS", icon: jsxDEV(Hand, {
-      size: 22
-    }, undefined, false, undefined, this) },
-    { name: "Solo Champion", desc: "Win the first Solo Tour", holder: "To be announced", icon: jsxDEV(User, {
-      size: 22
-    }, undefined, false, undefined, this) }
-  ];
-  const q = query.trim().toUpperCase();
-  const shown = badges.filter((b) => !q || b.name.toUpperCase().includes(q) || b.holder.toUpperCase().includes(q));
-  return jsxDEV("div", {
-    children: [
-      jsxDEV(PageHead, {
-        white: "Achieve",
-        gold: "ments",
-        sub: `${badges.length} badges to unlock`
-      }, undefined, false, undefined, this),
-      jsxDEV(SearchBar, {
-        value: query,
-        onChange: setQuery,
-        placeholder: "Search a badge or holder…"
-      }, undefined, false, undefined, this),
-      shown.length === 0 ? jsxDEV("p", {
-        className: "card mt-6 p-5 text-sm text-[var(--muted)]",
-        children: [
-          "No badge matches “",
-          query.trim(),
-          "”."
-        ]
-      }, undefined, true, undefined, this) : jsxDEV("div", {
-        className: "mt-6 grid gap-3 sm:grid-cols-2",
-        children: shown.map((b) => jsxDEV("div", {
-          className: "card flex items-center gap-4 p-4",
-          children: [
-            jsxDEV("span", {
-              className: `grid h-14 w-14 shrink-0 place-items-center rounded-2xl ${b.holder === "To be announced" ? "bg-[var(--surface2)] text-[var(--muted)]" : "bg-[var(--volt-dim)] text-[var(--gold)]"}`,
-              children: b.icon
-            }, undefined, false, undefined, this),
-            jsxDEV("span", {
-              className: "min-w-0",
-              children: [
-                jsxDEV("span", {
-                  className: "display block text-base",
-                  children: b.name
-                }, undefined, false, undefined, this),
-                jsxDEV("span", {
-                  className: "block text-sm text-[var(--muted)]",
-                  children: b.desc
-                }, undefined, false, undefined, this),
-                jsxDEV("span", {
-                  className: "block text-sm font-bold text-[var(--gold)] [overflow-wrap:anywhere]",
-                  children: b.holder
-                }, undefined, false, undefined, this)
-              ]
-            }, undefined, true, undefined, this)
-          ]
-        }, b.name, true, undefined, this))
-      }, undefined, false, undefined, this)
-    ]
-  }, undefined, true, undefined, this);
+  const [tab,setTab]=useState("solo"); const solo=useSoloStats();
+  const card=(t,v,d)=>jsxDEV("div",{className:"card p-4",children:[jsxDEV("p",{className:"text-xs font-bold uppercase tracking-widest text-[var(--muted)]",children:t},undefined,false,undefined,this),jsxDEV("p",{className:"display mt-1 text-xl text-[var(--gold)]",children:v},undefined,false,undefined,this),jsxDEV("p",{className:"mt-1 text-sm text-[var(--muted)]",children:d},undefined,false,undefined,this)]},t,true,undefined,this);
+  const top=(key,suffix)=>{const p=[...solo.list].sort((a,b)=>b[key]-a[key])[0];return p&&p[key]>0?p.name+" · "+p[key]+suffix:"To be announced"};
+  // win streak + match records
+  let bestStreak={name:"To be announced",n:0}; const streak={};
+  let bigWin={v:"To be announced",d:"No scores yet"}, highGoals={v:"To be announced",d:"No scores yet"};
+  const mdCards=[];
+  for(let md=1;md<=6;md++){let bw=null,hg=null,cs=[];
+    PW_SOLO_FIXES[md].forEach((f,i)=>{const sc=solo.scores[md===1?i+1:md+"-"+(i+1)]; if(!sc)return; const x=+sc[0],y=+sc[1];
+      if(!bw||Math.abs(x-y)>bw.diff)bw={diff:Math.abs(x-y),txt:f[0]+" "+x+"–"+y+" "+f[1]};
+      const hp=x>=y?f[0]:f[1],hv=Math.max(x,y); if(!hg||hv>hg.n)hg={n:hv,txt:hp+" · "+hv+" goals"};
+      if(y===0)cs.push(f[0]); if(x===0)cs.push(f[1]);
+      [[f[0],x>y],[f[1],y>x]].forEach(([n,w])=>{streak[n]=w?(streak[n]||0)+1:0; if(streak[n]>bestStreak.n)bestStreak={name:n,n:streak[n]}});
+      if(!bigWin.diff||Math.abs(x-y)>bigWin.diff)bigWin={diff:Math.abs(x-y),v:f[0]+" "+x+"–"+y+" "+f[1],d:"Matchday "+md};
+      if(!highGoals.n||hv>highGoals.n)highGoals={n:hv,v:hp+" · "+hv+" goals",d:"Matchday "+md+" · "+f[0]+" "+x+"–"+y+" "+f[1]};
+    });
+    mdCards.push(card("Matchday "+md+" Records",hg?hg.txt:"To be announced",(bw?"Biggest win: "+bw.txt+" · ":"")+(cs.length?"Clean sheets: "+cs.join(", "):"No clean sheet yet")));
+  }
+  const soloCards=[card("Highest Goals in One Match",highGoals.v,highGoals.d),card("Biggest Win",bigWin.v,bigWin.d),card("Highest Clean Sheets",top("cs"," CS"),"All-Time · Solo Tour"),card("Highest Win Streak",bestStreak.n?bestStreak.name+" · "+bestStreak.n:"To be announced","All-Time · Solo Tour"),card("Most Goals",top("gf"," goals"),"All-Time · Solo Tour"),card("Most Points",top("pts"," pts"),"All-Time · Solo Tour"),card("Most Wins",top("w"," wins"),"All-Time · Solo Tour")];
+  const teamCards=[card("Most Goals",TOP_SCORERS[0]?TOP_SCORERS[0].name+" · "+TOP_SCORERS[0].value:"To be announced","Team Tour · Season 22"),card("Most Best Player Points",BEST_PLAYERS[0]?BEST_PLAYERS[0].name+" · "+BEST_PLAYERS[0].value:"To be announced","Team Tour · Season 22"),card("Highest Clean Sheets",CLEAN_SHEETS[0]?CLEAN_SHEETS[0].name+" · "+CLEAN_SHEETS[0].value:"To be announced","Team Tour · Season 22"),card("Highest Ballon d'Or",BALLON_TEAM[0]?BALLON_TEAM[0].name+" · "+BALLON_TEAM[0].value:"To be announced","Team Tour · Season 22"),card("Matchday Records","Coming Soon","Team Tour matchday-wise records will be added from match reports")];
+  return jsxDEV("div",{children:[
+    jsxDEV(PageHead,{white:"",gold:"Records",sub:"All-Time records · Matchday records"},undefined,false,undefined,this),
+    jsxDEV("div",{className:"mt-6 flex gap-2",children:[["solo","Solo Tour"],["team","Team Tour"]].map(([k,l])=>jsxDEV("button",{onClick:()=>setTab(k),className:`rounded-full px-4 py-2.5 text-sm font-extrabold ${tab===k?"bg-[var(--gold)] text-black":"border border-[var(--line)] text-[var(--muted)]"}`,children:l},k,false,undefined,this))},undefined,true,undefined,this),
+    jsxDEV("h2",{className:"display mt-8 text-xl",children:"All-Time Records"},undefined,false,undefined,this),
+    jsxDEV("section",{className:"mt-4 grid gap-3 sm:grid-cols-2",children:tab==="solo"?soloCards:teamCards},undefined,false,undefined,this),
+    tab==="solo" && jsxDEV(Fragment_8vg9x3sq,{children:[jsxDEV("h2",{className:"display mt-8 text-xl",children:"Matchday Records"},undefined,false,undefined,this),jsxDEV("section",{className:"mt-4 grid gap-3 sm:grid-cols-2",children:mdCards},undefined,false,undefined,this)]},undefined,true,undefined,this)
+  ]},undefined,true,undefined,this);
 }
+
 function TeamTour({ go }) {
   const [openTeam, setOpenTeam] = useState(null);
   const awards = [
@@ -2429,11 +2301,11 @@ const waNumber = (number) => {
 };
 function SoloTour({ go }) {
   const [query, setQuery] = useState("");
-  const [revealed, setRevealed] = useState(null);
+  const [revealed, setRevealed] = useState(null); const [formatOpen,setFormatOpen]=useState(false); const [showAll,setShowAll]=useState(false);
   const solo = useSoloStats();
   const q = query.trim().toUpperCase();
   const ranked = [...solo.list].sort((a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf||a.name.localeCompare(b.name)).map((p,i)=>({...p,liveRank:i+1}));
-  const shown = ranked.filter((p) => !q || p.name.includes(q));
+  const shown = q ? ranked.filter((p) => p.name.includes(q)) : (showAll ? ranked : ranked.slice(0,10));
   const cols = "grid grid-cols-[1.9rem_minmax(0,1fr)_1.15rem_1.15rem_1.15rem_1.15rem_1.9rem_2.1rem] items-center gap-x-1 px-3 sm:grid-cols-[2.6rem_minmax(0,1fr)_2.2rem_2.2rem_2.2rem_2.2rem_3.2rem_3rem] sm:gap-x-2 sm:px-4";
   const num = "text-center text-[13px] tabular-nums text-[var(--muted)] sm:text-sm";
   return jsxDEV("div", {
@@ -2443,7 +2315,8 @@ function SoloTour({ go }) {
         gold: "Tour",
         sub: "Live now · 100 players · Group + Knockout · tap a player to reveal their number"
       }, undefined, false, undefined, this),
-      jsxDEV("section", {
+      jsxDEV("button",{onClick:()=>setFormatOpen(!formatOpen),className:"card mt-6 flex w-full items-center justify-between p-4 text-left font-extrabold",children:["Tour Format",jsxDEV("span",{className:"text-[var(--gold)]",children:formatOpen?"Hide ▴":"Show ▾"},undefined,false,undefined,this)]},undefined,true,undefined,this),
+      formatOpen && jsxDEV("section", {
         "aria-label": "PW Solo Tour official format",
         className: "mt-6 overflow-hidden rounded-3xl border border-[rgba(232,185,35,.55)] bg-[linear-gradient(140deg,#241a04,#101010_65%)] p-5 sm:p-6",
         children: [
@@ -2798,7 +2671,8 @@ function SoloTour({ go }) {
           jsxDEV("p", {
             className: "border-t border-[var(--line)] px-3 py-2.5 text-[11px] leading-relaxed text-[var(--muted)] sm:px-4",
             children: "P Played · W Won · D Drawn · L Lost · GD Goal difference · Pts Points — Win 3 · Draw 1 · Loss 0"
-          }, undefined, false, undefined, this)
+          }, undefined, false, undefined, this),
+          !q && jsxDEV("button",{onClick:()=>setShowAll(!showAll),className:"w-full border-t border-[var(--line)] py-3.5 font-extrabold text-[var(--gold)]",children:showAll?"See Less ▴":"See More · All 100 Players ▾"},undefined,false,undefined,this)
         ]
       }, undefined, true, undefined, this),
       jsxDEV("h2", {
