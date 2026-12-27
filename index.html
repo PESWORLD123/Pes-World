@@ -657,6 +657,19 @@ function InstallAppButton() {
 }
 function Drawer({ go, close, view }) {
   const touchX = useRef(null);
+  const solo = useSoloStats();
+  const leader = (key,suffix) => { const top=[...solo.list].sort((a,b)=>b[key]-a[key]||b.gd-a.gd||b.gf-a.gf||a.name.localeCompare(b.name))[0]; return top ? top.name+" leads \u00b7 "+(Number.isInteger(top[key])?top[key]:top[key].toFixed(1))+suffix : "Live now"; };
+  useEffect(()=>{
+    const t=setTimeout(()=>{
+      const nav=document.querySelector('nav[aria-label="Menu"]');
+      if(!nav) return;
+      const current=[...nav.querySelectorAll('[aria-current="page"]')];
+      if(!current.length) return;
+      const target=["soloBoot","soloBest","soloClean","ballonSolo"].includes(view) ? current[current.length-1] : current[0];
+      target.scrollIntoView({block:"center"});
+    },80);
+    return ()=>clearTimeout(t);
+  },[view]);
   const groups = [
     { items: [
       { v: "home", label: "Home", sub: "Solo Tour live now", icon: jsxDEV(HomeIcon, {
@@ -720,16 +733,16 @@ function Drawer({ go, close, view }) {
       }, undefined, false, undefined, this) }
     ] },
     { heading: "Solo Tour Awards", items: [
-      { v: "soloBoot", label: "Golden Boot", sub: "All 100 players · 0 goals", icon: jsxDEV(Footprints, {
+      { v: "soloBoot", label: "Golden Boot", sub: leader("gf"," goals"), icon: jsxDEV(Footprints, {
         size: 24
       }, undefined, false, undefined, this) },
-      { v: "soloBest", label: "Best Player", sub: "All 100 players · 0 pts", icon: jsxDEV(Sparkles, {
+      { v: "soloBest", label: "Best Player", sub: leader("pts"," pts"), icon: jsxDEV(Sparkles, {
         size: 24
       }, undefined, false, undefined, this) },
-      { v: "soloClean", label: "Clean Sheet", sub: "All 100 players · 0 CS", icon: jsxDEV(Hand, {
+      { v: "soloClean", label: "Clean Sheet", sub: leader("cs"," CS"), icon: jsxDEV(Hand, {
         size: 24
       }, undefined, false, undefined, this) },
-      { v: "ballonSolo", label: "Ballon d'Or", sub: "To be announced", icon: jsxDEV(Star, {
+      { v: "ballonSolo", label: "Ballon d'Or", sub: leader("ballon",""), icon: jsxDEV(Star, {
         size: 24
       }, undefined, false, undefined, this) }
     ] },
