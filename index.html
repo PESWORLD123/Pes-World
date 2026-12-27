@@ -318,7 +318,7 @@ function App() {
             jsxDEV("img", {
               src: isXmas ? xmasUrl : logoUrl,
               alt: "Pes World logo",
-              className: "splash-in w-[min(88vw,420px)] rounded-[28px]"
+              className: "splash-in w-[min(72vw,340px)] rounded-[28px]"
             }, undefined, false, undefined, this),
             jsxDEV("span", {
               className: "display mt-6 text-2xl tracking-wide",
@@ -2978,4 +2978,4 @@ function addFixtures(){
 }
 new MutationObserver(()=>{addLock();addFixtures()}).observe(document.body,{childList:true,subtree:true});addLock();addFixtures();loadState();
 })();
-</script><script>(function(){if(new Date()>=new Date("2026-12-31T00:00:00"))return;var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:70";document.body.appendChild(c);var x=c.getContext("2d"),W,H,f=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(var i=0;i<110;i++)f.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.5+Math.random()*1.4,o:Math.random()*6});setInterval(function(){var on=document.querySelector('[aria-label="Enter Pes World"]')||document.body.innerText.indexOf("Live now in Pes World")>=0;c.style.display=on?"block":"none"},400);(function loop(t){x.clearRect(0,0,W,H);if(c.style.display!=="none"){x.fillStyle="rgba(255,255,255,.9)";f.forEach(function(p){p.y+=p.s;p.x+=Math.sin(t/900+p.o)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(((p.x%W)+W)%W,p.y,p.r,0,7);x.fill()})}requestAnimationFrame(loop)})(0)})();</script></body></html>
+</script><script>(function(){if(new Date()>=new Date("2026-12-31T00:00:00"))return;var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:70";document.body.appendChild(c);var x=c.getContext("2d"),W,H,f=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(var i=0;i<110;i++)f.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.5+Math.random()*1.4,o:Math.random()*6});setInterval(function(){var on=document.querySelector('[aria-label="Enter Pes World"]')||document.body.innerText.toUpperCase().indexOf("LIVE NOW IN PES WORLD")>=0;c.style.display=on?"block":"none"},400);(function loop(t){x.clearRect(0,0,W,H);if(c.style.display!=="none"){x.fillStyle="rgba(255,255,255,.9)";f.forEach(function(p){p.y+=p.s;p.x+=Math.sin(t/900+p.o)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(((p.x%W)+W)%W,p.y,p.r,0,7);x.fill()})}requestAnimationFrame(loop)})(0)})();</script></body></html>
