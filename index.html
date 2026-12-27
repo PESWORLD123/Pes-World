@@ -3004,46 +3004,53 @@ function AdminsPage({ go }) {
 }
 ReactDOM.createRoot(document.getElementById("root")).render(jsxDEV(App, {}, undefined, false, undefined, this));
 </script><script>(async()=>{try{if('caches' in window && !localStorage.getItem('pw-cache-md5')){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));localStorage.setItem('pw-cache-md5','1');}if('serviceWorker' in navigator)await navigator.serviceWorker.register('sw.js?v=md5-20261227');}catch(e){}})();</script>
+
 <style>
 #pwLock{position:fixed;top:14px;right:14px;z-index:9998;width:46px;height:46px;border-radius:50%;border:1px solid #c9a227;background:#111;color:#f2d06b;font-size:20px}
-#pwAdmin{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.92);display:none;overflow:auto;padding:18px;color:#fff;font-family:Arial}
-.pwBox{max-width:560px;margin:30px auto;background:#0b0b0b;border:1px solid #c9a227;border-radius:18px;padding:20px}
-.pwBox input,.pwBox select{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #555;background:#161616;color:#fff;box-sizing:border-box}
-.pwBtn{width:100%;padding:13px;margin:7px 0;border:0;border-radius:10px;background:#c9a227;color:#000;font-weight:bold}
-.pwGhost{background:#222;color:#fff}
-.pwCard{border:1px solid #444;border-radius:12px;padding:12px;margin:10px 0}
+#pwAdmin{position:fixed;inset:0;z-index:9999;background:#060606;display:none;overflow:auto;color:#fff;font-family:Arial}
+.pwWrap{max-width:760px;margin:0 auto;padding:28px 18px 50px}
+.pwTitle{color:#f2d06b;letter-spacing:2px;margin:10px 0 4px}
+.pwSub{color:#aaa;margin:0 0 24px}
+.pwBox input{width:100%;padding:15px;margin:8px 0;border-radius:12px;border:1px solid #444;background:#111;color:#fff;box-sizing:border-box;font-size:16px}
+.pwBtn{width:100%;padding:15px;margin:8px 0;border:0;border-radius:12px;background:#c9a227;color:#000;font-weight:bold;font-size:16px}
+.pwGhost{background:#1c1c1c;color:#fff;border:1px solid #333}
+.pwCard{border:1px solid #333;border-radius:16px;padding:18px;margin:14px 0;background:#0d0d0d}
+.pwVs{text-align:center;font-size:18px;font-weight:bold;margin-bottom:12px}
+.pwScore{display:grid;grid-template-columns:1fr 30px 1fr;gap:10px;align-items:center;text-align:center}
+.pwScore input{text-align:center;font-size:20px}
 #pwPublic{max-width:900px;margin:30px auto;padding:20px;color:#fff;font-family:Arial}
 </style>
 <button id="pwLock" aria-label="Admin login">🔒</button>
-<div id="pwAdmin"><div class="pwBox" id="pwBox"></div></div>
+<div id="pwAdmin"><div class="pwWrap" id="pwBox"></div></div>
 <section id="pwPublic"><h2 style="color:#f2d06b">SOLO TOUR FIXTURES & RESULTS</h2><div id="pwFixtures">Loading...</div></section>
 <script>
 (function(){
-const URL_="https://nqvyscmvfsmfboigpdlj.supabase.co",KEY="sb_publishable_Z4isf-ckJyl9I8QOCtcxZQ_6zsHa9Ds";
+const U="https://nqvyscmvfsmfboigpdlj.supabase.co",K="sb_publishable_Z4isf-ckJyl9I8QOCtcxZQ_6zsHa9Ds";
 let token=null,user=null,me=null,state={fixtures:[]};
 const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function api(path,opt={}){opt.headers={apikey:KEY,"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{}),...(opt.headers||{})};let r=await fetch(URL_+path,opt);let t=await r.text();let d=t?JSON.parse(t):null;if(!r.ok)throw new Error(d?.msg||d?.message||"Error");return d}
+async function api(path,opt={}){opt.headers={apikey:K,"Content-Type":"application/json",...(token?{Authorization:"Bearer "+token}:{}),...(opt.headers||{})};let r=await fetch(U+path,opt),t=await r.text(),d=t?JSON.parse(t):null;if(!r.ok)throw new Error(d?.msg||d?.message||"Error");return d}
 async function load(){try{let d=await api("/rest/v1/site_state?id=eq.solo&select=data");state=d[0]?.data?.fixtures?d[0].data:{fixtures:[]}}catch(e){state={fixtures:[]}}renderPublic()}
-function renderPublic(){$("pwFixtures").innerHTML=state.fixtures.length?state.fixtures.map(f=>`<div class="pwCard"><b>${esc(f.a)}</b> ${f.played?esc(f.ag)+" - "+esc(f.bg):"vs"} <b>${esc(f.b)}</b></div>`).join(""):"Fixtures coming soon."}
-function loginUI(msg=""){$("pwBox").innerHTML=`<h2 style="color:#f2d06b">Admin Login</h2><p>${esc(msg)}</p><select id="pwWho"><option value="adhil@pesworld.com">Adhil (Owner)</option><option value="busthan@pesworld.com">Busthan (Admin)</option></select><input id="pwPass" type="password" placeholder="Password"><button class="pwBtn" id="pwLogin">Login</button><button class="pwBtn pwGhost" onclick="document.getElementById('pwAdmin').style.display='none'">Close</button>`;
-$("pwLogin").onclick=async()=>{try{let d=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email:$("pwWho").value,password:$("pwPass").value})});token=d.access_token;user=d.user;let a=await api("/rest/v1/admins?user_id=eq."+user.id+"&select=name,role");if(!a.length)throw new Error("Not an admin");me=a[0];await load();panel()}catch(e){loginUI("Login failed: "+e.message)}}}
-async function save(action,before){if(!confirm("Save and publish this change?")){state=before;renderPublic();panel();return}
-await api("/rest/v1/site_state?id=eq.solo",{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({data:state,updated_by:user.id,updated_at:new Date().toISOString()})});
+function renderPublic(){$("pwFixtures").innerHTML=state.fixtures.length?state.fixtures.map(f=>`<div class="pwCard"><div class="pwVs">${esc(f.a)} ${f.played?esc(f.ag)+" - "+esc(f.bg):"vs"} ${esc(f.b)}</div>${f.matchday?`<div style="text-align:center;color:#aaa">${esc(f.matchday)}</div>`:""}</div>`).join(""):"Fixtures coming soon."}
+function loginUI(msg=""){$("pwBox").innerHTML=`<h1 class="pwTitle">ADMIN LOGIN</h1><p class="pwSub">${esc(msg)}</p><div class="pwBox"><input id="pwUser" placeholder="Username" autocomplete="username"><input id="pwPass" type="password" placeholder="Password" autocomplete="current-password"></div><button class="pwBtn" id="pwLogin">Login</button><button class="pwBtn pwGhost" id="pwClose">Close</button>`;
+$("pwClose").onclick=()=>$("pwAdmin").style.display="none";
+$("pwLogin").onclick=async()=>{let u=$("pwUser").value.trim().toLowerCase();let email=u==="adhil"?"adhil@pesworld.com":u==="busthan"?"busthan@pesworld.com":u;
+try{let d=await api("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email,password:$("pwPass").value})});token=d.access_token;user=d.user;let a=await api("/rest/v1/admins?user_id=eq."+user.id+"&select=name,role");if(!a.length)throw new Error("Not allowed");me=a[0];await load();panel()}catch(e){loginUI("Login failed. Check username and password.")}}}
+async function save(action,before){if(!confirm("Save and publish this score?")){state=before;renderPublic();panel();return}
+await api("/rest/v1/site_state?id=eq.solo",{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({data:state,[STRIPPED] Date().toISOString()})});
 await api("/rest/v1/history",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({actor_id:user.id,actor_name:me.name,action,state_id:"solo",before_data:before,after_data:state})});
 renderPublic();panel("Saved and published.")}
 async function panel(msg=""){let hist=[];try{hist=await api("/rest/v1/history?state_id=eq.solo&select=*&order=created_at.desc&limit=20")}catch(e){}
-$("pwBox").innerHTML=`<h2 style="color:#f2d06b">Solo Tour Admin</h2><p>${esc(me.name)} · ${esc(me.role)}</p><p>${esc(msg)}</p>
-<input id="pwA" placeholder="Player 1 name"><input id="pwB" placeholder="Player 2 name"><button class="pwBtn" id="pwAdd">Add Fixture</button>
-<h3>Fixtures</h3>${state.fixtures.map((f,i)=>`<div class="pwCard"><b>${esc(f.a)} vs ${esc(f.b)}</b><input id="ag${i}" type="number" min="0" value="${f.ag??""}" placeholder="Player 1 goals"><input id="bg${i}" type="number" min="0" value="${f.bg??""}" placeholder="Player 2 goals"><button class="pwBtn" data-score="${i}">Save Score</button><button class="pwBtn pwGhost" data-del="${i}">Delete Fixture</button></div>`).join("")||"<p>No fixtures yet.</p>"}
-<h3>History (admins only)</h3>${hist.map(h=>`<div class="pwCard">${esc(h.actor_name)} · ${esc(h.action)}<br><small>${new Date(h.created_at).toLocaleString()}</small>${h.undone_at?"<br>Undone":((me.role==="owner"||h.actor_id===user.id)?`<button class="pwBtn pwGhost" data-undo="${h.id}">Undo</button>`:"")}</div>`).join("")||"<p>No history yet.</p>"}
-<button class="pwBtn pwGhost" id="pwOut">Logout</button><button class="pwBtn pwGhost" onclick="document.getElementById('pwAdmin').style.display='none'">Close</button>`;
-$("pwAdd").onclick=()=>{let a=$("pwA").value.trim(),b=$("pwB").value.trim();if(!a||!b)return alert("Both player names needed");let before=JSON.parse(JSON.stringify(state));state.fixtures.push({id:Date.now(),a,b,played:false});save("Added fixture "+a+" vs "+b,before)};
-document.querySelectorAll("[data-score]").forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.score,before=JSON.parse(JSON.stringify(state));state.fixtures[i].ag=+$("ag"+i).value;state.fixtures[i].bg=+$("bg"+i).value;state.fixtures[i].played=true;save("Updated score "+state.fixtures[i].a+" "+state.fixtures[i].ag+"-"+state.fixtures[i].bg+" "+state.fixtures[i].b,before)});
-document.querySelectorAll("[data-del]").forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.del,before=JSON.parse(JSON.stringify(state));let f=state.fixtures.splice(i,1)[0];save("Deleted fixture "+f.a+" vs "+f.b,before)});
-document.querySelectorAll("[data-undo]").forEach(btn=>btn.onclick=async()=>{if(!confirm("Undo this change?"))return;let h=hist.find(x=>x.id==btn.dataset.undo);state=h.before_data;await api("/rest/v1/site_state?id=eq.solo",{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({data:state,updated_by:user.id})});await api("/rest/v1/history?id=eq."+h.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({undone_at:new Date().toISOString()})});renderPublic();panel("Undone.")});
-$("pwOut").onclick=()=>{token=user=me=null;$("pwAdmin").style.display="none"}}
+$("pwBox").innerHTML=`<h1 class="pwTitle">ADMIN PANEL</h1><p class="pwSub">Solo Tour · Edit results</p><p>${esc(msg)}</p>
+${state.fixtures.map((f,i)=>`<div class="pwCard">${f.matchday?`<div style="text-align:center;color:#c9a227">${esc(f.matchday)}</div>`:""}<div class="pwVs">${esc(f.a)} vs ${esc(f.b)}</div><div class="pwScore"><input id="ag${i}" type="number" min="0" value="${f.ag??""}" placeholder="0"><span>-</span><input id="bg${i}" type="number" min="0" value="${f.bg??""}" placeholder="0"></div><button class="pwBtn" data-score="${i}">Save Score</button></div>`).join("")||'<div class="pwCard">No fixtures added yet.</div>'}
+<h2 class="pwTitle">HISTORY</h2>${hist.map(h=>`<div class="pwCard">Admin · ${esc(h.action)}<br><small style="color:#aaa">${new Date(h.created_at).toLocaleString()}</small>${h.undone_at?"<br>Undone":((me.role==="owner"||h.actor_id===user.id)?`<button class="pwBtn pwGhost" data-undo="${h.id}">Undo</button>`:"")}</div>`).join("")||'<div class="pwCard">No history yet.</div>'}
+<button class="pwBtn pwGhost" id="pwOut">Logout</button><button class="pwBtn pwGhost" id="pwClose2">Close</button>`;
+document.querySelectorAll("[data-score]").forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.score;if($("ag"+i).value===""||$("bg"+i).value==="")return alert("Both scores needed");let before=JSON.parse(JSON.stringify(state));state.fixtures[i].ag=+$("ag"+i).value;state.fixtures[i].bg=+$("bg"+i).value;state.fixtures[i].played=true;save("Updated score "+state.fixtures[i].a+" "+state.fixtures[i].ag+"-"+state.fixtures[i].bg+" "+state.fixtures[i].b,before)});
+document.querySelectorAll("[data-undo]").forEach(btn=>btn.onclick=async()=>{if(!confirm("Undo this change?"))return;let h=hist.find(x=>x.id==btn.dataset.undo);state=h.before_data;await api("/rest/v1/site_state?id=eq.solo",{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({data:state,[STRIPPED] api("/rest/v1/history?id=eq."+h.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({undone_at:new Date().toISOString()})});renderPublic();panel("Undone.")});
+$("pwOut").onclick=()=>{token=user=me=null;$("pwAdmin").style.display="none"};
+$("pwClose2").onclick=()=>$("pwAdmin").style.display="none"}
 $("pwLock").onclick=()=>{$("pwAdmin").style.display="block";if(me)panel();else loginUI()};
 load();
 })();
 </script>
+
 </body></html>
