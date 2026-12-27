@@ -3041,7 +3041,7 @@ function addLock(){const h=document.querySelector("header .ml-auto");if(!h||docu
 
 function addFixtures(){
  if(document.getElementById("pw-fixtures"))return;
- const inp=document.querySelector('input[placeholder="Search a Solo Tour player..."]');
+ const inp=document.querySelector('input[placeholder*="Search a Solo Tour player"]');
  if(!inp)return;
  const anchor=inp.closest("label")||inp;
  const sec=document.createElement("section");sec.id="pw-fixtures";
