@@ -3675,7 +3675,10 @@ function rowsData(){
  return{title:title,sub:/SOLO TOUR POINTS/.test(title)?'Top 48 · Qualifying':sub,rows:rows,table:/POINTS TABLE/.test(title),soloTable:/SOLO TOUR POINTS/.test(title)};
 }
 function makePoster(){
- var d=rowsData();if(!d.rows.length){alert('No data to share yet');return;}
+ var d=rowsData();
+ if(d.soloTable&&d.rows.length<48&&!window.__pwExp){var sm=[].find.call(document.querySelectorAll('button'),function(b){return /See More/.test(b.innerText);});if(sm){window.__pwExp=true;sm.click();setTimeout(makePoster,800);return;}}
+ if(window.__pwExp){window.__pwExp=false;var sl=[].find.call(document.querySelectorAll('button'),function(b){return /See Less/.test(b.innerText);});if(sl)sl.click();}
+ if(!d.rows.length){alert('No data to share yet');return;}
  var cv=document.createElement('canvas');cv.width=1080;cv.height=d.soloTable?1850:1350;var x=cv.getContext('2d');
  x.fillStyle='#070707';x.fillRect(0,0,1080,cv.height);
  var g=x.createLinearGradient(0,0,1080,420);g.addColorStop(0,'rgba(232,185,35,.28)');g.addColorStop(1,'rgba(0,0,0,0)');
