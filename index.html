@@ -3663,31 +3663,51 @@ function rowsData(){
    });
  }else{
    title=(/SOLO/.test(t)?'SOLO TOUR':'TEAM TOUR')+' POINTS TABLE';sub='Top 10';
-   document.querySelectorAll('main ol li').forEach(function(li){
-     if(rows.length>=10)return;
-     var sp=li.querySelectorAll(':scope > span');if(sp.length<8)return;
+   document.querySelectorAll('section[aria-label*="league table"] ol li').forEach(function(li){
+     if(rows.length>=(/SOLO/.test(t)?48:10))return;
+     var sp=li.querySelectorAll(':scope > span, :scope > button > span');if(sp.length<8)return;
      var nameEl=sp[1].querySelector('span');
      var name=(nameEl?nameEl.innerText:sp[1].innerText).replace(/\s+/g,' ').trim();
      var v=function(i){return sp[i].innerText.trim();};
      rows.push({rank:v(0),name:name,sub:'',value:v(7),cols:[v(2),v(3),v(4),v(5),v(6),v(7)]});
    });
  }
- return{title:title,sub:sub,rows:rows,table:/POINTS TABLE/.test(title)};
+ return{title:title,sub:/SOLO TOUR POINTS/.test(title)?'Top 48 · Qualifying':sub,rows:rows,table:/POINTS TABLE/.test(title),soloTable:/SOLO TOUR POINTS/.test(title)};
 }
 function makePoster(){
  var d=rowsData();if(!d.rows.length){alert('No data to share yet');return;}
- var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var x=cv.getContext('2d');
- x.fillStyle='#070707';x.fillRect(0,0,1080,1350);
+ var cv=document.createElement('canvas');cv.width=1080;cv.height=d.soloTable?1850:1350;var x=cv.getContext('2d');
+ x.fillStyle='#070707';x.fillRect(0,0,1080,cv.height);
  var g=x.createLinearGradient(0,0,1080,420);g.addColorStop(0,'rgba(232,185,35,.28)');g.addColorStop(1,'rgba(0,0,0,0)');
  x.fillStyle=g;x.fillRect(0,0,1080,460);
- x.strokeStyle='#e8b923';x.lineWidth=4;x.strokeRect(36,36,1008,1278);
+ x.strokeStyle='#e8b923';x.lineWidth=4;x.strokeRect(36,36,1008,cv.height-72);
  function draw(){
   x.textAlign='center';x.fillStyle='#e8b923';x.font='700 34px Arial';x.fillText('P E S   W O R L D',540,300);
   x.fillStyle='#fff';x.font='900 64px Arial';
   var title=d.title.toUpperCase();while(x.measureText(title).width>940&&parseInt(x.font)>34){x.font='900 '+(parseInt(x.font)-4)+'px Arial';}
   x.fillText(title,540,380);
   x.fillStyle='#cbb26a';x.font='400 32px Arial';x.fillText(d.sub||'',540,432);
-  if(d.table){
+  if(d.soloTable){
+   x.textAlign='left';x.fillStyle='#e8b923';x.font='800 30px Arial';x.fillText('DIRECT TO ROUND OF 32',70,492);
+   var sy=540;
+   d.rows.slice(0,16).forEach(function(r,i){
+    x.fillStyle='rgba(232,185,35,.14)';x.fillRect(70,sy-34,940,46);
+    x.fillStyle='#e8b923';x.font='800 30px Arial';x.fillText(r.rank,95,sy);
+    x.fillStyle='#fff';var nm=r.name;while(x.measureText(nm).width>430&&nm.length>4)nm=nm.slice(0,-1);x.fillText(nm,175,sy);
+    x.textAlign='center';x.fillStyle='#ddd';x.font='400 28px Arial';
+    [600,665,730,795,875].forEach(function(cx,j){x.fillText(r.cols[j],cx,sy);});
+    x.textAlign='right';x.fillStyle='#e8b923';x.font='800 30px Arial';x.fillText(r.cols[5],985,sy);x.textAlign='left';
+    sy+=44;
+   });
+   x.fillStyle='#aaa';x.font='800 30px Arial';x.fillText('QUALIFIER · 17-48',70,sy+22);
+   var qy=sy+72;
+   d.rows.slice(16,48).forEach(function(r,i){
+    var col=i<16?0:1,row=i%16,xx=col?560:70,yy=qy+row*36;
+    x.fillStyle='#999';x.font='800 26px Arial';x.fillText(r.rank,xx,yy);
+    x.fillStyle='#fff';x.font='700 26px Arial';var nm2=r.name;while(x.measureText(nm2).width>270&&nm2.length>4)nm2=nm2.slice(0,-1);x.fillText(nm2,xx+55,yy);
+    x.textAlign='right';x.fillStyle='#e8b923';x.fillText(r.cols[5],xx+440,yy);x.textAlign='left';
+   });
+  }else if(d.table){
    var cx=[95,175,600,665,730,795,875,985],heads=['#','TEAM','P','W','D','L','GD','PTS'];
    x.font='800 28px Arial';heads.forEach(function(h,i){x.textAlign=i<2?'left':'center';if(i===7)x.textAlign='right';x.fillStyle=i===7?'#e8b923':'#999';x.fillText(h,cx[i],492);});
    x.strokeStyle='rgba(232,185,35,.4)';x.beginPath();x.moveTo(70,512);x.lineTo(1010,512);x.stroke();
@@ -3712,7 +3732,7 @@ function makePoster(){
    y+=r.sub?80:72;
   });
   }
-  x.textAlign='center';x.fillStyle='#888';x.font='400 28px Arial';x.fillText('pesworld123.github.io/Pes-World',540,1290);
+  x.textAlign='center';x.fillStyle='#888';x.font='400 28px Arial';x.fillText('pesworld123.github.io/Pes-World',540,cv.height-60);
   cv.toBlob(function(blob){
    var file=new File([blob],'pes-world-poster.png',{type:'image/png'});
    if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:d.title}).catch(function(){});}
