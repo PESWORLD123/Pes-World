@@ -3652,7 +3652,7 @@ function ensureBtn(){
 function rowsData(){
  var t=heading().toUpperCase(),rows=[],title=heading(),sub='PES WORLD';
  if(/GOLDEN|BEST PLAYER|CLEAN SHEET|BALLON/.test(t)){
-   var p=document.querySelector('main p');sub=p?p.innerText.trim():'';
+   var p=document.querySelector('main p');sub=p?p.innerText.trim():'';if(/explore/i.test(sub))sub='Top 10';
    document.querySelectorAll('ol li').forEach(function(li){
      if(rows.length>=10)return;
      var sp=li.querySelectorAll(':scope > span');if(sp.length<3)return;
@@ -3685,16 +3685,16 @@ function makePoster(){
   var title=d.title.toUpperCase();while(x.measureText(title).width>940&&parseInt(x.font)>34){x.font='900 '+(parseInt(x.font)-4)+'px Arial';}
   x.fillText(title,540,380);
   x.fillStyle='#cbb26a';x.font='400 32px Arial';x.fillText(d.sub||'',540,432);
-  var y=520;
+  var y=500;
   d.rows.forEach(function(r,i){
    if(i===0){x.fillStyle='rgba(232,185,35,.16)';x.fillRect(70,y-52,940,78);}
    x.textAlign='left';x.fillStyle=i===0?'#e8b923':'#999';x.font='800 36px Arial';x.fillText(r.rank,95,y);
    x.fillStyle='#fff';x.font='800 38px Arial';
    var nm=r.name;while(x.measureText(nm).width>520&&nm.length>4)nm=nm.slice(0,-1);
    x.fillText(nm,175,y);
-   if(r.sub){x.fillStyle='#aaa';x.font='400 25px Arial';x.fillText(r.sub.slice(0,34),175,y+34);}
+   if(r.sub){x.fillStyle='#aaa';x.font='400 25px Arial';x.fillText(r.sub.replace(' · Season 22','').slice(0,44),175,y+32);}
    x.textAlign='right';x.fillStyle='#e8b923';x.font='800 34px Arial';x.fillText(r.value,985,y);
-   y+=r.sub?86:76;
+   y+=r.sub?80:72;
   });
   x.textAlign='center';x.fillStyle='#888';x.font='400 28px Arial';x.fillText('pesworld123.github.io/Pes-World',540,1290);
   cv.toBlob(function(blob){
