@@ -3646,8 +3646,8 @@ function ensureBtn(){
  if(!relevant()){if(old)old.remove();return;}
  if(old)return;
  var b=document.createElement('button');b.id='pw-share-poster';b.textContent='⬆ Share Poster';
- b.style.cssText='position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:55;background:linear-gradient(120deg,#f2d06b,#e8b923);color:#000;font-weight:800;border:0;border-radius:999px;padding:12px 18px;box-shadow:0 10px 30px rgba(232,185,35,.35);font-size:14px';
- b.onclick=makePoster;document.body.appendChild(b);
+ b.style.cssText='display:block;margin:16px 0 12px auto;background:linear-gradient(120deg,#f2d06b,#e8b923);color:#000;font-weight:800;border:0;border-radius:999px;padding:12px 18px;box-shadow:0 10px 30px rgba(232,185,35,.35);font-size:14px';
+ b.onclick=makePoster;var target=document.querySelector('main ol')||document.querySelector('main table');if(!target)return;target.parentNode.insertBefore(b,target);
 }
 function rowsData(){
  var t=heading().toUpperCase(),rows=[],title=heading(),sub='PES WORLD';
