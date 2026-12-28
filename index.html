@@ -2596,6 +2596,109 @@ function AchievementsPage() {
   ]},undefined,true,undefined,this);
 }
 
+
+const TEAM_FIX_RAW = `1|TM VENGEANCE|PRIME UNITED FC|SANGEETH|3|2|DILLU;FENBOY|5|2|SHAHEEM;DILSHAD|0|1|FAYIS MUHAMMED;SHAHID|4|0|MATHAAYI;DARK|1|2|AK27;MISHAL|3|0|SALMAN FARIS;FADHI|2|2|KBD;SALMAN OK|6|2|MAGGI;SHAAZ|2|0|DELPU
+1|SPARTANS|MIGHTY KINGS|CHRIS|2|2|NIRANJ;NAVEEN|2|1|LOKI;SAMIL|2|1|MAXPHILL;SAFIL|3|2|RAJVA;REX|3|0|ADITH;AIZEN|1|1|BIGCHILL;TANWEER|2|1|EALIAS;SAHAD|2|1|ANANDHU;GOKUL|1|1|BILUU
+1|PRIME SANTOS|ZORROX FC|SHOTO|3|1|AFSAR;SREEHARI|0|0|JITHU;AJ|0|2|APRU;ADHI|3|1|SPIDHYMAHNN;ABRAR|1|2|MAAZI;ELBICHO|0|1|FANUVEL;ASWIN|5|1|ARN-BOON;SINAN|0|3|AURA FARMER;YASEEN|2|4|GINGERPELE
+1|MADBOMBS|GRACIAS|PSM CARLO|2|1|ZAAH;NINJA|2|2|ARJUN;SREE|1|4|MATHU;ALEN|0|2|RAMAN;RAFIN|0|0|JUMAN;JUSTVROH|0|0|OXY DIOS;SAVAD|0|1|SREEHARI;RABAH|2|3|OZIL;ASHBIN|3|3|SUHAIL
+1|GRIM REAPERS|UNTOUCHABLES FC|TURBO|0|2|RAMZAN;HADIN|2|0|ZORO;NXG BLACK|1|1|HYDI;AMAL G|2|0|MUHAMMAD;MOBIN|0|1|SREEHARI;AFLAH|4|1|YAHYA;ASWIN|2|1|AYMAN;TYLER|2|1|ZAHRAN;MONK-E|4|3|VINAYAK
+2|GRIM REAPERS|PRIME SANTOS|BUNNY|3|0|FARHAN;MONK-E|3|1|ABRAR;ASWIN|2|0|ADHI;AMAL G|0|0|DAVEEN;TYLER|4|3|SHOTO;WAX|5|0|YASEEN;AFLAH|4|4|ASWIN;RXHN|2|2|SINAN;HADIN|8|2|SREEHARI
+2|GRACIAS|ZORROX FC|SUHAIL|0|4|RSE NAHHL;OZIL|0|5|APRU;MATHU|3|1|RSE-RICHU;OXY DIOS|4|1|MIDHU_29;JUMAN|1|3|MAAZI;SREEHARI|1|4|FANUVEL;RAMAN|2|5|ARN-BOON;ZAAH|1|3|AURA FARMER;ARJUN|1|2|GINGERPELE
+2|UNTOUCHABLES FC|TM VENGEANCE|RAMZAN|1|4|FADHI;ZORO|1|4|FENBOY;HYDI|3|0|SHAAZ;MUHAMMAD|2|1|MISHAL;SREEHARI|4|2|YILDIZ7;SHADHUSS|0|1|SALMAN OK;DAANI|1|3|SANGEETH;ZAHRAN|1|1|SHAHID;HISHAM|1|3|DILSHAD
+2|MIGHTY KINGS|MADBOMBS|SHEBIN|2|4|PSM CARLO;NIRANJ|1|0|RABAH;LOKI|2|0|NINJA;RAJVA|3|2|SAVAD;MAXPHILL|4|2|SREE;SUNOJ|2|0|YOUNGER;BIGCHILL|2|2|ASHBIN;ANANDHU|0|0|JUSTVROH;BILUU|5|1|JD05
+2|PRIME UNITED FC|SPARTANS|SHAHEEM|0|3|SAFIL;JASI|0|3|NAVEEN;FAYIS MUHAMMED|1|1|SAMIL;MISHHAL|2|6|ARJUN;AK27|1|4|CHRIS;KBD|0|2|GOKUL;DILLU|0|2|SAHAD;SALMAN FARIS|0|3|AIZEN;DELPU|1|2|TANWEER
+3|PRIME SANTOS|GRACIAS|SHOTO|2|1|JUMAN;ADHI|0|3|ZLATAN;AJ|1|1|RAMAN;SREEHARI|4|2|SREEHARI;YASEEN|3|4|MATHU;ABRAR|3|0|NIBIN;ASWIN|1|1|OZIL;SINAN|2|1|ZAAH;FARHAN|1|4|OXY DIOS
+3|TM VENGEANCE|GRIM REAPERS|SANGEETH|2|1|WAX;FENBOY|2|2|MOBIN;DILSHAD|2|3|AFLAH;SHAHID|0|3|ASWIN;FADHI|2|2|BUNNY;MISHAL|1|4|TYLER;YILDIZ7|4|1|NXG BLACK;SALMAN OK|1|1|HADIN;DARK|4|0|MONK-E
+3|ZORROX FC|MIGHTY KINGS|RSE NAHHL|1|1|NIRANJ;APRU|3|2|BIGCHILL;MAAZI|1|5|ANANDHU;ARN-BOON|4|1|BILUU;AURA FARMER|4|1|SUNOJ;GINGERPELE|0|4|SHEBIN;FANUVEL|2|2|RAJVA;SPIDHYMAHNN|1|1|LOKI;AFSAR|2|3|MAXPHILL
+3|SPARTANS|UNTOUCHABLES FC|SAMIL|3|2|HISHAM;SAFIL|4|2|ZAHRAN;CHRIS|0|0|HYDI;REX|2|0|DAANI;NAVEEN|1|1|YAHYA;AIZEN|3|2|ZORO;TANWEER|3|6|RAMZAN;SAHAD|4|2|MUHAMMAD;MSD|0|0|AYMAN
+3|MADBOMBS|PRIME UNITED FC|SREE|3|2|SHAHEEM;ALEN|0|0|MAGGI;ASHBIN|2|0|FAYIS MUHAMMED;RABAH|0|1|JASI;SAVAD|3|2|MATHAAYI;PSM CARLO|2|1|AK27;NINJA|1|1|KBD;JD05|0|8|DILLU;JUSTVROH|0|2|DELPU
+4|TM VENGEANCE|PRIME SANTOS|SANGEETH|2|1|ASWIN;FENBOY|3|0|AJ;FADHI|3|0|ADHI;SHAHID|0|3|SINAN;DARK|3|3|ABRAR;BUSTHAN|0|3|FARHAN;YILDIZ7|2|1|DAVEEN;SALMAN OK|3|2|SREEHARI;DILSHAD|2|2|SHOTO
+4|MIGHTY KINGS|GRACIAS|ADITH|0|4|SULTAN;NIRANJ|2|1|OZIL;LOKI|0|0|RAMAN;RAJVA|0|5|JUMAN;MAXPHILL|3|3|ZAAH;SUNOJ|2|1|MATHU;BIGCHILL|1|5|NIBIN;ANANDHU|3|0|ARJUN;BILUU|1|2|ZLATAN
+4|GRIM REAPERS|SPARTANS|MOBIN|3|3|CHRIS;MONK-E|0|0|SAFIL;ASWIN|2|1|SINAN;AMAL G|2|5|ARJUN;TYLER|4|0|SAMIL;WAX|1|1|REX;AFLAH|4|0|TANWEER;RXHN|1|0|NAVEEN;HADIN|5|1|SAHAD
+4|PRIME UNITED FC|ZORROX FC|SHAHEEM|0|2|SPIDHYMAHNN;JASI|2|1|FANUVEL;FAYIS MUHAMMED|3|2|RSE-RICHU;MATHAAYI|3|2|MAAZI;AK27|2|4|AURA FARMER;KBD|1|4|GINGERPELE;DILLU|1|0|RSE NAHHL;MAGGI|2|3|ARN-BOON;DELPU|3|5|APRU
+4|UNTOUCHABLES FC|MADBOMBS|YAHYA|0|4|SREE;HISHAM|3|3|RAFIN;RAMZAN|1|3|ASHBIN;AYMAN|4|3|JD05;SREEHARI|7|3|NINJA;SHADHUSS|2|3|JUSTVROH;ZORO|1|2|ALEN;ZAHRAN|6|0|YOUNGER;MUHAMMAD|0|6|PSM CARLO
+5|PRIME SANTOS|MIGHTY KINGS|SHOTO|1|1|SHEBIN;SREEHARI|3|3|NIRANJ;AJ|0|1|BILUU;ADHI|1|3|LOKI;REHOOF|2|2|ANANDHU;ABRAR|2|1|MAHFIN;ASWIN|1|3|SUNOJ;SINAN|2|4|MAXPHILL;FARHAN|1|1|ADITH
+5|SPARTANS|TM VENGEANCE|ARJUN|0|3|DARK;NAVEEN|3|1|DILSHAD;GOKUL|2|2|WASIM;TANWEER|2|5|MISHAL;SAFIL|1|1|SALMAN OK;SAMIL|0|1|FADHI;SAHAD|2|4|SHAHID;REX|1|0|SANGEETH;MSD|0|5|FENBOY
+5|GRACIAS|PRIME UNITED FC|SUHAIL|3|0|AK27;NIBIN|2|1|DILLU;MATHU|1|2|KBD;OXY DIOS|3|2|MATHAAYI;JUMAN|2|1|JASI;ZLATAN|3|2|SHAHEEM;SULTAN|0|0|SKIBIDES;ZAAH|6|2|DELPU;ARJUN|4|3|FAYIS MUHAMMED
+5|MADBOMBS|GRIM REAPERS|SREE|2|4|HADIN;ASHBIN|1|4|MOBIN;PSM ERORR|0|0|AFLAH;RABAH|1|3|ASWIN;PSM CARLO|4|0|WAX;SAVAD|2|0|NXG BLACK;JUSTVROH|2|1|MONK-E;RAFIN|0|1|RXHN;JD05|1|2|BUNNY
+5|ZORROX FC|UNTOUCHABLES FC|RSE-RICHU|3|4|SREEHARI;RSE NAHHL|0|1|YAHYA;MAAZI|0|2|VINAYAK;APRU|2|4|ZAHRAN;ARN-BOON|7|0|DAANI;JITHU|0|2|AYMAN;AFSAR|0|2|RAMZAN;AURA FARMER|2|3|HYDI;GINGERPELE|3|2|SHADHUSS
+6|SPARTANS|PRIME SANTOS|AIZEN|0|0|REHOOF;NAVEEN|1|0|FARHAN;GOKUL|1|2|ABRAR;TANWEER|4|1|ASWIN;SAFIL|3|0|ELBICHO;SAMIL|2|1|YASEEN;SAHAD|1|4|SINAN;REX|1|1|ADHI;CHRIS|5|1|SREEHARI
+6|PRIME UNITED FC|MIGHTY KINGS|SALMAN FARIS|0|0|LOKI;JASI|2|2|RAJVA;FAYIS MUHAMMED|1|2|MAXPHILL;MATHAAYI|1|5|SUNOJ;AK27|1|3|SHEBIN;KBD|1|2|ANANDHU;DILLU|1|2|NIRANJ;SKIBIDES|1|7|BILUU;DELPU|0|6|ADITH
+6|TM VENGEANCE|MADBOMBS|SANGEETH|1|3|RAFIN;FENBOY|5|0|PSM ERORR;FADHI|7|0|RABAH;SHAHID|6|0|JUSTVROH;DARK|1|2|SAVAD;MISHAL|3|4|ASHBIN;YILDIZ7|2|0|SREE;SHAAZ|5|0|YOUNGER;WASIM|4|3|NINJA
+6|UNTOUCHABLES FC|GRACIAS|YAHYA|1|1|NIBIN;SREEHARI|3|1|ARJUN;ZAHRAN|1|2|ZLATAN;VINAYAK|1|1|RAMAN;AYMAN|2|0|SUHAIL;MUHAMMAD|1|2|JUMAN;RAMZAN|4|1|SULTAN;ZORO|4|1|OXY DIOS;HYDI|5|1|OZIL
+6|GRIM REAPERS|ZORROX FC|HADIN|3|1|MAAZI;MOBIN|3|2|FANUVEL;AFLAH|2|5|RSE-RICHU;ASWIN|3|6|APRU;WAX|1|0|MIDHU_29;MONK-E|1|4|ARN-BOON;RXHN|1|0|SPIDHYMAHNN;TYLER|3|1|GINGERPELE;AMAL G|0|4|AURA FARMER
+7|PRIME SANTOS|PRIME UNITED FC|
+7|MADBOMBS|SPARTANS|
+7|MIGHTY KINGS|UNTOUCHABLES FC|
+7|ZORROX FC|TM VENGEANCE|
+7|GRACIAS|GRIM REAPERS|
+8|MADBOMBS|PRIME SANTOS|
+8|UNTOUCHABLES FC|PRIME UNITED FC|
+8|SPARTANS|ZORROX FC|
+8|GRIM REAPERS|MIGHTY KINGS|
+8|TM VENGEANCE|GRACIAS|
+9|PRIME SANTOS|UNTOUCHABLES FC|
+9|ZORROX FC|MADBOMBS|
+9|PRIME UNITED FC|GRIM REAPERS|
+9|GRACIAS|SPARTANS|
+9|MIGHTY KINGS|TM VENGEANCE|`;
+const TEAM_FIX = TEAM_FIX_RAW.split("\n").map((line) => {
+  const p = line.split("|");
+  const pairs = p.slice(3).join("|").split(";").filter(Boolean).map((x) => { const q = x.split("|"); return { h: q[0], hg: +q[1], ag: +q[2], a: q[3] }; });
+  const pts = (m, o) => m > o ? 3 : m === o ? 1 : 0;
+  return { md: +p[0], home: p[1], away: p[2], pairs,
+    hp: pairs.reduce((t, x) => t + pts(x.hg, x.ag), 0),
+    ap: pairs.reduce((t, x) => t + pts(x.ag, x.hg), 0),
+    hg: pairs.reduce((t, x) => t + x.hg, 0),
+    ag: pairs.reduce((t, x) => t + x.ag, 0),
+    played: pairs.length > 0 };
+});
+function TeamFixtures() {
+  const [tab, setTab] = useState("results");
+  const [md, setMd] = useState(6);
+  const [open, setOpen] = useState(null);
+  const h = (t, p, ...c) => jsxDEV(t, { ...p, children: c.length === 1 ? c[0] : c }, undefined, false, undefined, undefined);
+  const mds = tab === "results" ? [1,2,3,4,5,6] : [7,8,9];
+  const matches = TEAM_FIX.filter((m) => m.md === md);
+  const side = (team, align, win) => h("div", { className: "flex min-w-0 flex-col gap-1.5 " + (align === "r" ? "items-end text-right" : "items-start") },
+    jsxDEV(TeamLogo, { team, cls: "h-11 w-11 rounded-xl object-cover sm:h-12 sm:w-12" }, undefined, false, undefined, undefined),
+    h("span", { className: "display text-[13px] leading-tight sm:text-sm " + (win ? "text-[var(--gold)]" : "") }, team));
+  return h("div", {},
+    h("div", { className: "mt-4 grid grid-cols-2 gap-1 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-1" },
+      [["results","Results"],["fixtures","Fixtures"]].map(([v,label]) => h("button", { key: v,
+        onClick: () => { setTab(v); setMd(v === "results" ? 6 : 7); setOpen(null); },
+        className: "rounded-xl py-2.5 text-sm font-extrabold " + (tab === v ? "bg-[var(--gold)] text-black" : "text-[var(--muted)]") }, label))),
+    h("div", { className: "mt-3 flex gap-2 overflow-x-auto pb-1" },
+      mds.map((n) => h("button", { key: n, onClick: () => { setMd(n); setOpen(null); },
+        className: "shrink-0 rounded-full border px-4 py-2 text-sm font-extrabold " + (md === n ? "border-[var(--gold)] bg-[var(--volt-dim)] text-[var(--gold)]" : "border-[var(--line)] text-[var(--muted)]") },
+        "MD" + n + (n === 7 ? " · Today" : "")))),
+    h("p", { className: "mt-2 text-xs font-bold uppercase tracking-widest text-[var(--muted)]" },
+      "1st Leg · Matchday " + md + (md <= 6 ? " · Full Time" : md === 7 ? " · Today" : " · Upcoming")),
+    h("section", { className: "mt-3 space-y-2.5", "aria-label": "Team Tour matchday " + md },
+      matches.map((m, i) => {
+        const isOpen = open === i;
+        return h("div", { key: i, className: "card overflow-hidden" },
+          h("button", { onClick: () => m.played && setOpen(isOpen ? null : i), className: "grid w-full grid-cols-[1fr_auto_1fr] items-start gap-2 px-4 py-4 text-left sm:gap-4 sm:px-5" },
+            side(m.home, "l", m.played && m.hp > m.ap),
+            h("div", { className: "flex flex-col items-center pt-1" },
+              m.played
+                ? h("span", { className: "mono text-2xl font-black tabular-nums sm:text-3xl" },
+                    h("span", { className: m.hp > m.ap ? "text-[var(--gold)]" : "" }, m.hp),
+                    h("span", { className: "mx-1.5 text-[var(--muted)]" }, "–"),
+                    h("span", { className: m.ap > m.hp ? "text-[var(--gold)]" : "" }, m.ap))
+                : h("span", { className: "display text-xl text-[var(--muted)]" }, "VS"),
+              h("span", { className: "mono mt-1 text-[11px] font-bold uppercase tracking-wider text-[var(--muted)]" },
+                m.played ? "pts · goals " + m.hg + "–" + m.ag : md === 7 ? "Today" : "Upcoming"),
+              m.played && h("span", { className: "mt-1.5 text-[11px] font-extrabold text-[var(--gold)]" }, isOpen ? "Hide scores ↑" : "Player scores ↓")),
+            side(m.away, "r", m.played && m.ap > m.hp)),
+          isOpen && h("div", { className: "border-t border-[var(--line)] px-4 py-3 sm:px-5" },
+            m.pairs.map((x, j) => h("div", { key: j, className: "grid grid-cols-[1fr_auto_1fr] items-center gap-2 py-1.5 text-[13px] " + (j ? "border-t border-[rgba(255,255,255,.05)]" : "") },
+              h("span", { className: "truncate font-bold " + (x.hg > x.ag ? "text-[var(--gold)]" : "text-[var(--muted)]") }, x.h),
+              h("span", { className: "mono font-black tabular-nums" }, x.hg + " – " + x.ag),
+              h("span", { className: "truncate text-right font-bold " + (x.ag > x.hg ? "text-[var(--gold)]" : "text-[var(--muted)]") }, x.a)))));
+      })));
+}
+
 function TeamTour({ go }) {
   const [openTeam, setOpenTeam] = useState(null);
   const awards = [
@@ -2617,7 +2720,7 @@ function TeamTour({ go }) {
       jsxDEV(PageHead, {
         white: "Team Tour",
         gold: "S22",
-        sub: "Season 22 · live · 25 matches played"
+        sub: "Season 22 · 1st leg · MD7 today"
       }, undefined, false, undefined, this),
       jsxDEV("section", {
         "aria-label": "Top three",
@@ -2672,6 +2775,11 @@ function TeamTour({ go }) {
         className: "mt-3 text-sm text-[var(--muted)]",
         children: STANDINGS[0].pts === STANDINGS[1].pts ? `${STANDINGS[0].team} and ${STANDINGS[1].team} are level on ${STANDINGS[0].pts} points — goal difference separates them.` : `${STANDINGS[0].team} lead the table on ${STANDINGS[0].pts} points.`
       }, undefined, false, undefined, this),
+      jsxDEV("h2", {
+        className: "display mt-8 text-xl",
+        children: "Fixtures & Results"
+      }, undefined, false, undefined, this),
+      jsxDEV(TeamFixtures, {}, undefined, false, undefined, this),
       jsxDEV("h2", {
         className: "display mt-8 text-xl",
         children: "Season 22 Awards"
