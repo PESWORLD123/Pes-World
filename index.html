@@ -319,7 +319,7 @@ function App() {
     className: "min-h-screen overflow-x-clip bg-[var(--bg)] text-[var(--ink)]",
     style: { boxSizing: "border-box", paddingTop: "var(--safe-area-inset-top)" },
     children: [
-      isXmas && (splash || view === "home") && jsxDEV(Snow, {}, undefined, false, undefined, this),
+      isXmas && splash && jsxDEV(Snow, {}, undefined, false, undefined, this),
       splash && jsxDEV("button", {
         onClick: () => setSplash(false),
         "aria-label": "Enter Pes World",
@@ -673,7 +673,7 @@ function InstallAppButton() {
 function Drawer({ go, close, view }) {
   const touchX = useRef(null);
   const solo = useSoloStats();
-  const leader = (key,suffix) => { const top=[...solo.list].sort((a,b)=>b[key]-a[key]||b.gd-a.gd||b.gf-a.gf||a.name.localeCompare(b.name))[0]; return top ? top.name+" leads \u00b7 "+(Number.isInteger(top[key])?top[key]:top[key].toFixed(1))+suffix : "Live now"; };
+  const leader = (key,suffix) => { const top=[...solo.list].sort((a,b)=>b[key]-a[key]||b.gd-a.gd||b.gf-a.gf||a.name.localeCompare(b.name))[0]; return top && top[key]>0 ? top.name+" leads \u00b7 "+(Number.isInteger(top[key])?top[key]:top[key].toFixed(1))+suffix : "Live now"; };
   useEffect(()=>{
     const t=setTimeout(()=>{
       const nav=document.querySelector('nav[aria-label="Menu"]');
@@ -686,8 +686,8 @@ function Drawer({ go, close, view }) {
     return ()=>clearTimeout(t);
   },[view]);
   const groups = [
-{items:[{ v: "home", label: "Home", sub: "Solo Tour live now", icon: jsxDEV(HomeIcon,{size:24},undefined,false,undefined,this) },{ v: "database", label: "Pes World Database", sub: "All 120 S22 players", icon: jsxDEV(Database,{size:24},undefined,false,undefined,this) },{ v: "compare", label: "Compare", sub: "Two players, head to head", icon: jsxDEV(GitCompareArrows,{size:24},undefined,false,undefined,this) }]},
-{heading:"Tournaments",items:[{ v: "solo", label: "Solo Tour", sub: "Live now · 100 players · Group + Knockout", icon: jsxDEV(User,{size:24},undefined,false,undefined,this) },{ v: "team", label: "Team Tour", sub: "Season 22 · 10 teams", icon: jsxDEV(Users,{size:24},undefined,false,undefined,this) }]},
+{items:[{ v: "home", label: "Home", sub: "Solo Tour ongoing", icon: jsxDEV(HomeIcon,{size:24},undefined,false,undefined,this) },{ v: "database", label: "Pes World Database", sub: "All 120 S22 players", icon: jsxDEV(Database,{size:24},undefined,false,undefined,this) },{ v: "compare", label: "Compare", sub: "Two players, head to head", icon: jsxDEV(GitCompareArrows,{size:24},undefined,false,undefined,this) }]},
+{heading:"Tournaments",items:[{ v: "solo", label: "Solo Tour", sub: "Ongoing · 100 players · Group + Knockout", icon: jsxDEV(User,{size:24},undefined,false,undefined,this) },{ v: "team", label: "Team Tour", sub: "Season 22 · 10 teams", icon: jsxDEV(Users,{size:24},undefined,false,undefined,this) }]},
 {heading:"Solo Tour Awards",items:[{ v: "soloBoot", label: "Golden Boot", sub: leader("gf"," goals"), icon: jsxDEV(Footprints,{size:24},undefined,false,undefined,this) },{ v: "soloBest", label: "Best Player", sub: leader("pts"," pts"), icon: jsxDEV(Sparkles,{size:24},undefined,false,undefined,this) },{ v: "soloClean", label: "Clean Sheet", sub: leader("cs"," CS"), icon: jsxDEV(Hand,{size:24},undefined,false,undefined,this) },{ v: "ballonSolo", label: "Ballon d'Or", sub: leader("ballon",""), icon: jsxDEV(Star,{size:24},undefined,false,undefined,this) }]},
 {heading:"Team Tour Awards",items:[{ v: "boot", label: "Golden Boot", sub: "Season 22 scoring race", icon: jsxDEV(Footprints,{size:24},undefined,false,undefined,this) },{ v: "ball", label: "Golden Ball", sub: "Season 22 best player race", icon: jsxDEV(CircleDot,{size:24},undefined,false,undefined,this) },{ v: "clean", label: "Clean Sheet", sub: "Season 22 · all 120 ranked", icon: jsxDEV(Hand,{size:24},undefined,false,undefined,this) },{ v: "ballonTeam", label: "Ballon d'Or", sub: "Season 22 · " + leadLine("ballon", ""), icon: jsxDEV(Star,{size:24},undefined,false,undefined,this) }]},
 {heading:"Hall of Fame",items:[{ v: "trophies", label: "Player Trophies", sub: "Zero Mercy · S21 champions", icon: jsxDEV(Trophy,{size:24},undefined,false,undefined,this) },{ v: "manager", label: "Manager Trophies", sub: "Titles by manager", icon: jsxDEV(Flag,{size:24},undefined,false,undefined,this) }]},
@@ -915,7 +915,7 @@ function Home({ go }) {
               jsxDEV("span", {
                 className: "h-2 w-2 animate-pulse rounded-full bg-[var(--volt)]"
               }, undefined, false, undefined, this),
-              " Live now in Pes World"
+              " Ongoing in Pes World"
             ]
           }, undefined, true, undefined, this),
           jsxDEV("p", {
@@ -930,7 +930,7 @@ function Home({ go }) {
           }, undefined, true, undefined, this),
           jsxDEV("p", {
             className: "mt-3 max-w-xl text-[var(--muted)]",
-            children: "Solo Tour is live now — 100 players, group + knockout. Team Tour Season 22 is also on."
+            children: "Solo Tour is ongoing — 100 players, group + knockout. Team Tour Season 22 is also on."
           }, undefined, false, undefined, this),
           jsxDEV("div", {
             className: "mt-7 grid gap-4 md:grid-cols-3",
@@ -953,7 +953,7 @@ function Home({ go }) {
                           jsxDEV("span", {
                             className: "h-2 w-2 animate-pulse rounded-full bg-[var(--volt)]"
                           }, undefined, false, undefined, this),
-                          " LIVE NOW"
+                          " ONGOING"
                         ]
                       }, undefined, true, undefined, this),
                       jsxDEV("span", {
@@ -962,7 +962,7 @@ function Home({ go }) {
                       }, undefined, false, undefined, this),
                       jsxDEV("span", {
                         className: "mt-1 block text-sm text-[var(--muted)]",
-                        children: "100 players · Group + Knockout · Top 16 to Round of 32"
+                        children: "100 players · Group + Knockout"
                       }, undefined, false, undefined, this)
                     ]
                   }, undefined, true, undefined, this)
@@ -992,7 +992,7 @@ function Home({ go }) {
                   }, undefined, true, undefined, this),
                   jsxDEV("span", {
                     className: "mt-2 block text-sm text-[var(--muted)]",
-                    children: "120 players. GRIM REAPERS lead the table on 13 points."
+                    children: `120 players. ${STANDINGS[0].team} lead the table on ${STANDINGS[0].pts} points.`
                   }, undefined, false, undefined, this),
                   jsxDEV("span", {
                     className: "mt-5 inline-flex items-center gap-2 font-extrabold text-[var(--gold)]",
@@ -1042,83 +1042,6 @@ function Home({ go }) {
                       }, undefined, false, undefined, this)
                     ]
                   }, undefined, true, undefined, this)
-                ]
-              }, undefined, true, undefined, this)
-            ]
-          }, undefined, true, undefined, this)
-        ]
-      }, undefined, true, undefined, this),
-      jsxDEV("section", {
-        className: "mt-8",
-        children: [
-          jsxDEV("h2", {
-            className: "display text-xl",
-            children: "Tournaments"
-          }, undefined, false, undefined, this),
-          jsxDEV("div", {
-            className: "mt-4 space-y-3",
-            children: [
-              jsxDEV("button", {
-                onClick: () => go("solo"),
-                className: "card flex w-full items-center gap-4 border-[rgba(232,185,35,.55)] p-5 text-left",
-                children: [
-                  jsxDEV("span", {
-                    className: "grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[var(--volt-dim)] text-[var(--volt)]",
-                    children: jsxDEV(User, {
-                      size: 26
-                    }, undefined, false, undefined, this)
-                  }, undefined, false, undefined, this),
-                  jsxDEV("span", {
-                    className: "min-w-0 flex-1",
-                    children: [
-                      jsxDEV("span", {
-                        className: "display block text-lg",
-                        children: "Solo Tour"
-                      }, undefined, false, undefined, this),
-                      jsxDEV("span", {
-                        className: "block text-sm text-[var(--muted)]",
-                        children: "100 players · 6 group matches · Top 16 to Round of 32"
-                      }, undefined, false, undefined, this)
-                    ]
-                  }, undefined, true, undefined, this),
-                  jsxDEV("span", {
-                    className: "chip inline-flex shrink-0 items-center gap-1.5 px-3 py-1 text-xs font-bold text-[var(--volt)]",
-                    children: [
-                      jsxDEV("span", {
-                        className: "h-2 w-2 animate-pulse rounded-full bg-[var(--volt)]"
-                      }, undefined, false, undefined, this),
-                      " LIVE NOW"
-                    ]
-                  }, undefined, true, undefined, this)
-                ]
-              }, undefined, true, undefined, this),
-              jsxDEV("button", {
-                onClick: () => go("team"),
-                className: "card flex w-full items-center gap-4 p-5 text-left",
-                children: [
-                  jsxDEV("span", {
-                    className: "grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-[var(--surface2)] text-[var(--gold)]",
-                    children: jsxDEV(Users, {
-                      size: 26
-                    }, undefined, false, undefined, this)
-                  }, undefined, false, undefined, this),
-                  jsxDEV("span", {
-                    className: "min-w-0 flex-1",
-                    children: [
-                      jsxDEV("span", {
-                        className: "display block text-lg",
-                        children: "Team Tour — Season 22"
-                      }, undefined, false, undefined, this),
-                      jsxDEV("span", {
-                        className: "block text-sm text-[var(--muted)]",
-                        children: "Teams & Players"
-                      }, undefined, false, undefined, this)
-                    ]
-                  }, undefined, true, undefined, this),
-                  jsxDEV("span", {
-                    className: "chip shrink-0 px-3 py-1 text-xs font-bold text-[var(--gold)]",
-                    children: "ONGOING"
-                  }, undefined, false, undefined, this)
                 ]
               }, undefined, true, undefined, this)
             ]
@@ -1234,7 +1157,7 @@ function Home({ go }) {
                 className: "text-white",
                 children: FOUNDER
               }, undefined, false, undefined, this),
-              ". The Solo Tour is live now with 100 players, and the Team Tour is in Season 22."
+              ". The Solo Tour is ongoing with 100 players, and the Team Tour is in Season 22."
             ]
           }, undefined, true, undefined, this),
           jsxDEV("button", {
@@ -1334,8 +1257,8 @@ function QuickCard({ icon, title, sub, onClick, className = "" }) {
 }
 function FunFacts() {
   const facts = [
-    `Solo Tour is live now — 100 players in a group + knockout format.`,
-    `GRIM REAPERS and TM VENGEANCE lead Season 22 on 13 points, GRIM REAPERS ahead on goal difference.`,
+    `Solo Tour is ongoing — 100 players in a group + knockout format.`,
+    `${STANDINGS[0].team} lead Season 22 on ${STANDINGS[0].pts} points.`,
     `HADIN is the Season 22 top scorer so far with 16 goals.`,
     `PSM CARLO leads the Team Tour Ballon d'Or on 26 points, and 12 players are tied at the top of the clean sheets on 2 each.`,
     `Season 22 Team Tour has 10 teams and 120 players.`,
@@ -3057,7 +2980,7 @@ function SoloTour({ go }) {
                   jsxDEV("span", {
                     className: "h-2 w-2 animate-pulse rounded-full bg-[var(--volt)]"
                   }, undefined, false, undefined, this),
-                  " LIVE NOW"
+                  " ONGOING"
                 ]
               }, undefined, true, undefined, this),
               jsxDEV("span", {
@@ -3620,7 +3543,7 @@ function AdminsPage({ go }) {
               }, undefined, true, undefined, this),
               jsxDEV("p", {
                 className: "mt-3 text-sm text-[var(--muted)]",
-                children: "Solo Tour is live now with 100 players — tap a player there to reveal their number. Season 22 Team Tour is running with 10 teams."
+                children: "Solo Tour is ongoing with 100 players — tap a player there to reveal their number. Season 22 Team Tour is running with 10 teams."
               }, undefined, false, undefined, this),
               jsxDEV("button", {
                 onClick: () => go("solo"),
@@ -3708,4 +3631,84 @@ function addFixtures(){
 }
 new MutationObserver(()=>{addLock();addFixtures()}).observe(document.body,{childList:true,subtree:true});addLock();addFixtures();loadState();
 })();
-</script><script>(function(){if(new Date()>=new Date("2026-12-31T00:00:00"))return;var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:70";document.body.appendChild(c);var x=c.getContext("2d"),W,H,f=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(var i=0;i<110;i++)f.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.5+Math.random()*1.4,o:Math.random()*6});setInterval(function(){var on=document.querySelector('[aria-label="Enter Pes World"]')||document.body.innerText.toUpperCase().indexOf("LIVE NOW IN PES WORLD")>=0;c.style.display=on?"block":"none"},400);(function loop(t){x.clearRect(0,0,W,H);if(c.style.display!=="none"){x.fillStyle="rgba(255,255,255,.9)";f.forEach(function(p){p.y+=p.s;p.x+=Math.sin(t/900+p.o)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(((p.x%W)+W)%W,p.y,p.r,0,7);x.fill()})}requestAnimationFrame(loop)})(0)})();</script></body></html>
+</script><script>(function(){if(new Date()>=new Date("2026-12-31T00:00:00"))return;var c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:70";document.body.appendChild(c);var x=c.getContext("2d"),W,H,f=[];function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);for(var i=0;i<110;i++)f.push({x:Math.random()*2000,y:Math.random()*2000,r:1+Math.random()*3,s:.5+Math.random()*1.4,o:Math.random()*6});setInterval(function(){var on=document.querySelector('[aria-label="Enter Pes World"]');c.style.display=on?"block":"none"},400);(function loop(t){x.clearRect(0,0,W,H);if(c.style.display!=="none"){x.fillStyle="rgba(255,255,255,.9)";f.forEach(function(p){p.y+=p.s;p.x+=Math.sin(t/900+p.o)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(((p.x%W)+W)%W,p.y,p.r,0,7);x.fill()})}requestAnimationFrame(loop)})(0)})();</script><script>
+(function(){
+function heading(){var h=document.querySelector('main h1')||document.querySelector('h1');return h?h.innerText.replace(/\s+/g,' ').trim():'';}
+function relevant(){
+ var t=heading().toUpperCase();
+ if(/DATABASE|COMPARE|HALL|ADMIN|TROPH/.test(t))return false;
+ if(/GOLDEN|BEST PLAYER|CLEAN SHEET|BALLON/.test(t))return document.querySelectorAll('ol li').length>0;
+ if(/SOLO TOUR|TEAM TOUR/.test(t))return document.querySelectorAll('table tbody tr').length>0;
+ return false;
+}
+function ensureBtn(){
+ var old=document.getElementById('pw-share-poster');
+ if(!relevant()){if(old)old.remove();return;}
+ if(old)return;
+ var b=document.createElement('button');b.id='pw-share-poster';b.textContent='⬆ Share Poster';
+ b.style.cssText='position:fixed;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:55;background:linear-gradient(120deg,#f2d06b,#e8b923);color:#000;font-weight:800;border:0;border-radius:999px;padding:12px 18px;box-shadow:0 10px 30px rgba(232,185,35,.35);font-size:14px';
+ b.onclick=makePoster;document.body.appendChild(b);
+}
+function rowsData(){
+ var t=heading().toUpperCase(),rows=[],title=heading(),sub='PES WORLD';
+ if(/GOLDEN|BEST PLAYER|CLEAN SHEET|BALLON/.test(t)){
+   var p=document.querySelector('main p');sub=p?p.innerText.trim():'';
+   document.querySelectorAll('ol li').forEach(function(li){
+     if(rows.length>=10)return;
+     var sp=li.querySelectorAll(':scope > span');if(sp.length<3)return;
+     var nameBox=sp[sp.length-2],val=sp[sp.length-1].innerText.trim();
+     var name=nameBox.children[0]?nameBox.children[0].innerText.trim():'';
+     var sub2=nameBox.children[1]?nameBox.children[1].innerText.trim():'';
+     if(name)rows.push({rank:String(rows.length+1),name:name,sub:sub2,value:val});
+   });
+ }else{
+   title=(/SOLO/.test(t)?'SOLO TOUR':'TEAM TOUR')+' POINTS TABLE';sub='Top 10';
+   document.querySelectorAll('table tbody tr').forEach(function(tr){
+     if(rows.length>=10)return;
+     var c=[].map.call(tr.querySelectorAll('td'),function(td){return td.innerText.replace(/\s+/g,' ').trim();});
+     if(c.length<3)return;
+     rows.push({rank:c[0],name:c[1],sub:'',value:c.slice(2).join('  ')});
+   });
+ }
+ return{title:title,sub:sub,rows:rows};
+}
+function makePoster(){
+ var d=rowsData();if(!d.rows.length){alert('No data to share yet');return;}
+ var cv=document.createElement('canvas');cv.width=1080;cv.height=1350;var x=cv.getContext('2d');
+ x.fillStyle='#070707';x.fillRect(0,0,1080,1350);
+ var g=x.createLinearGradient(0,0,1080,420);g.addColorStop(0,'rgba(232,185,35,.28)');g.addColorStop(1,'rgba(0,0,0,0)');
+ x.fillStyle=g;x.fillRect(0,0,1080,460);
+ x.strokeStyle='#e8b923';x.lineWidth=4;x.strokeRect(36,36,1008,1278);
+ function draw(){
+  x.textAlign='center';x.fillStyle='#e8b923';x.font='700 34px Arial';x.fillText('P E S   W O R L D',540,300);
+  x.fillStyle='#fff';x.font='900 64px Arial';
+  var title=d.title.toUpperCase();while(x.measureText(title).width>940&&parseInt(x.font)>34){x.font='900 '+(parseInt(x.font)-4)+'px Arial';}
+  x.fillText(title,540,380);
+  x.fillStyle='#cbb26a';x.font='400 32px Arial';x.fillText(d.sub||'',540,432);
+  var y=520;
+  d.rows.forEach(function(r,i){
+   if(i===0){x.fillStyle='rgba(232,185,35,.16)';x.fillRect(70,y-52,940,78);}
+   x.textAlign='left';x.fillStyle=i===0?'#e8b923':'#999';x.font='800 36px Arial';x.fillText(r.rank,95,y);
+   x.fillStyle='#fff';x.font='800 38px Arial';
+   var nm=r.name;while(x.measureText(nm).width>520&&nm.length>4)nm=nm.slice(0,-1);
+   x.fillText(nm,175,y);
+   if(r.sub){x.fillStyle='#aaa';x.font='400 25px Arial';x.fillText(r.sub.slice(0,34),175,y+34);}
+   x.textAlign='right';x.fillStyle='#e8b923';x.font='800 34px Arial';x.fillText(r.value,985,y);
+   y+=r.sub?86:76;
+  });
+  x.textAlign='center';x.fillStyle='#888';x.font='400 28px Arial';x.fillText('pesworld123.github.io/Pes-World',540,1290);
+  cv.toBlob(function(blob){
+   var file=new File([blob],'pes-world-poster.png',{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:d.title}).catch(function(){});}
+   else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pes-world-poster.png';a.click();}
+  },'image/png');
+ }
+ var img=document.querySelector('header img')||document.querySelector('img');
+ if(img&&img.src){var im=new Image();im.onload=function(){x.save();x.beginPath();x.arc(540,165,82,0,7);x.clip();x.drawImage(im,458,83,164,164);x.restore();draw();};im.onerror=draw;im.src=img.src;}
+ else draw();
+}
+new MutationObserver(ensureBtn).observe(document.body,{childList:true,subtree:true});
+ensureBtn();
+})();
+</script>
+</body></html>
