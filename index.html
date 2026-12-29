@@ -1110,31 +1110,9 @@ function Home({ go }) {
                 title: "Clean Sheet",
                 sub: "Season 22 · all 120 players ranked",
                 onClick: () => go("clean")
-              }, undefined, false, undefined, this),
-              jsxDEV(QuickCard, {
-                icon: jsxDEV(Medal, {}, undefined, false, undefined, this),
-                title: "Achievements",
-                sub: "Badges to unlock",
-                onClick: () => go("achievements")
               }, undefined, false, undefined, this)
             ]
           }, undefined, true, undefined, this)
-        ]
-      }, undefined, true, undefined, this),
-      jsxDEV("section", {
-        className: "card mt-8 p-5",
-        children: [
-          jsxDEV("h2", {
-            className: "flex items-center gap-2 font-extrabold",
-            children: [
-              jsxDEV(Sparkles, {
-                size: 18,
-                className: "text-[var(--gold)]"
-              }, undefined, false, undefined, this),
-              " Fun Facts"
-            ]
-          }, undefined, true, undefined, this),
-          jsxDEV(FunFacts, {}, undefined, false, undefined, this)
         ]
       }, undefined, true, undefined, this),
       jsxDEV("section", {
@@ -2344,7 +2322,8 @@ function PlayerPopup({ player, close }) {
     }));
     matches.reverse();
   } else {
-    matches = TEAM_MATCHES.split("\n").map((l) => l.split("|")).filter((a) => a[0] === player.name && a[1] === player.team).map((a) => ({ opp: a[2], sub: a[3], gf: +a[4], ga: +a[5] })); matches.reverse();
+    TEAM_FIX.slice().sort((a,b)=>b.md-a.md).forEach((f)=>{ if(f.home!==player.team&&f.away!==player.team)return; f.pairs.forEach((q)=>{ if(f.home===player.team&&q.h===player.name)matches.push({opp:q.a,sub:"MD"+f.md+" · "+f.away,gf:q.hg,ga:q.ag}); else if(f.away===player.team&&q.a===player.name)matches.push({opp:q.h,sub:"MD"+f.md+" · "+f.home,gf:q.ag,ga:q.hg}); }); });
+    if(!matches.length){ matches = TEAM_MATCHES.split("\n").map((l) => l.split("|")).filter((a) => a[0] === player.name && a[1] === player.team).map((a) => ({ opp: a[2], sub: a[3], gf: +a[4], ga: +a[5] })); }
   }
   const box = (v, l) => jsxDEV("div", { className: "rounded-2xl border border-[var(--line)] bg-[var(--surface2)] p-4 text-center", children: [jsxDEV("p", { className: "display text-3xl text-[var(--gold)]", children: v }, undefined, false, undefined, this), jsxDEV("p", { className: "mt-1 text-[11px] font-bold uppercase tracking-widest text-[var(--muted)]", children: l }, undefined, false, undefined, this)] }, l, true, undefined, this);
   const fmt = (n) => Number.isInteger(n) ? n : n.toFixed(1);
@@ -3419,16 +3398,16 @@ function SoloTour({ go }) {
         className: "mt-4 grid grid-cols-2 gap-3",
         "aria-label": "Solo Tour awards",
         children: [
-          { v: "soloBoot", title: "Golden Boot", detail: "All 100 players · 0 goals", icon: jsxDEV(Footprints, {
+          { v: "soloBoot", title: "Golden Boot", detail: "All 100 players", icon: jsxDEV(Footprints, {
             size: 24
           }, undefined, false, undefined, this) },
-          { v: "soloBest", title: "Best Player", detail: "All 100 players · 0 pts", icon: jsxDEV(Sparkles, {
+          { v: "soloBest", title: "Best Player", detail: "All 100 players", icon: jsxDEV(Sparkles, {
             size: 24
           }, undefined, false, undefined, this) },
-          { v: "soloClean", title: "Clean Sheet", detail: "All 100 players · 0 CS", icon: jsxDEV(Hand, {
+          { v: "soloClean", title: "Clean Sheet", detail: "All 100 players", icon: jsxDEV(Hand, {
             size: 24
           }, undefined, false, undefined, this) },
-          { v: "ballonSolo", title: "Ballon d'Or", detail: "To be announced", icon: jsxDEV(Star, {
+          { v: "ballonSolo", title: "Ballon d'Or", detail: "All 100 players", icon: jsxDEV(Star, {
             size: 24
           }, undefined, false, undefined, this) }
         ].map((a) => jsxDEV("button", {
@@ -3866,7 +3845,7 @@ function show(html){closePop();var d=document.createElement('div');d.id='pw-team
 function playerPop(name,team,back){
  var p=D.players.find(function(x){return x.name===name&&x.team===team});if(!p)return;
  function rank(k){var a=D.players.slice().sort(function(x,y){return y[k]-x[k]||y.bal-x.bal});return a.findIndex(function(x){return x.name===name&&x.team===team})+1}
- var ms=(D.pm[name+'|'+team]||[]).map(function(m){var r=m[2]>m[3]?'W':m[2]<m[3]?'L':'D';return '<div class="row"><span class="badge '+r+'">'+r+'</span><span><b>VS '+esc(m[0])+'</b><br><span class="mut">'+esc(m[1])+'</span></span><span class="score">'+m[2]+'–'+m[3]+'</span></div>'}).join('');
+ var ms=(D.pm[name+'|'+team]||[]).slice().map(function(m){var f=D.fix.find(function(x){return (x.home===team&&x.away===m[1])||(x.away===team&&x.home===m[1])});return {m:m,md:f?f.md:0}}).sort(function(a,b){return b.md-a.md}).map(function(o){var m=o.m;var r=m[2]>m[3]?'W':m[2]<m[3]?'L':'D';return '<div class="row"><span class="badge '+r+'">'+r+'</span><span><b>VS '+esc(m[0])+'</b><br><span class="mut">MD'+o.md+' · '+esc(m[1])+'</span></span><span class="score">'+m[2]+'–'+m[3]+'</span></div>'}).join('');
  var d=show('<div style="display:flex;justify-content:space-between;gap:12px"><div>'+(logo(team)?'<img src="'+logo(team)+'" style="width:80px;height:80px;border-radius:16px;object-fit:cover;margin-bottom:12px">':'')+'<div style="font-size:30px;font-weight:900">'+esc(name)+'</div><div style="color:#e8b923;font-weight:700">'+esc(team)+' · Season 22</div></div><button class="x" id="pw-x">✕</button></div>'
  +'<div class="grid2"><div class="stat"><b>'+p.pts+'</b><span>Points</span></div><div class="stat"><b>'+p.g+'</b><span>Goals</span></div><div class="stat"><b>'+p.cs+'</b><span>Clean Sheets</span></div><div class="stat"><b>'+p.bal+'</b><span>Ballon d\'Or pts</span></div></div>'
  +'<p class="mut" style="margin-top:16px">'+p.p+' played · '+p.w+' wins · '+p.d+' draws · '+p.l+' losses · '+p.g+' scored, '+p.ga+' conceded</p>'
