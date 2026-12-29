@@ -3858,6 +3858,7 @@ function playerPop(name,team,back){ window.__pwPlayerPop=playerPop;
  +'<h3>MATCH RESULTS</h3>'+ms);
  d.querySelector('#pw-x').onclick=function(){if(back)teamPop(team);else closePop()};
 }
+window.__pwPlayerPop=playerPop;
 function teamPop(team){
  var idx=D.stand.findIndex(function(x){return x.team===team});if(idx<0)return;var st=D.stand[idx];
  var res=D.fix.filter(function(m){return m.home===team||m.away===team});
