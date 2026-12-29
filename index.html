@@ -3971,4 +3971,72 @@ var st=document.createElement('style');st.textContent='#pw-search-pop{position:f
 document.head.appendChild(st);
 })();
 </script>
+
+<style>
+#pw-search-pop{align-items:flex-start!important;padding:0!important}
+#pw-search-pop .box{max-width:none!important;height:100dvh;max-height:100dvh!important;border-radius:0!important;border:none!important;padding-top:18px!important}
+</style>
+<script>
+(function(){
+var stack=[];var restoring=false;
+function pops(){return document.querySelectorAll('#pw-team-pop,#pw-search-pop')}
+function snapshot(el){return {id:el.id,html:el.innerHTML}}
+var obs=new MutationObserver(function(muts){
+ if(restoring)return;
+ muts.forEach(function(m){
+  m.addedNodes.forEach(function(n){
+   if(n.id==='pw-team-pop'||n.id==='pw-search-pop'){
+     stack.push({id:n.id,html:null});
+     history.pushState({pwPop:stack.length},'',location.hash||'#');
+     observeInner(n);
+   }
+  });
+  m.removedNodes.forEach(function(n){
+   if((n.id==='pw-team-pop'||n.id==='pw-search-pop')&&!restoring){
+     // closed by X / outside tap: pop its history entry silently
+     var idx=stack.map(function(x){return x.id}).lastIndexOf(n.id);
+     if(idx>=0){stack.splice(idx); }
+   }
+  });
+ });
+});
+function observeInner(el){
+ var last=el.innerHTML;
+ new MutationObserver(function(){
+   if(restoring)return;
+   if(el.innerHTML!==last){
+     stack.push({id:el.id,html:last});
+     history.pushState({pwPop:stack.length},'',location.hash||'#');
+     last=el.innerHTML;
+   }
+ }).observe(el,{childList:true});
+}
+obs.observe(document.body,{childList:true});
+window.addEventListener('popstate',function(e){
+ if(!stack.length)return;
+ var top=stack.pop();
+ restoring=true;
+ var el=document.getElementById(top.id);
+ if(el){
+   if(top.html===null){el.remove()}
+   else{
+     var teams=['GRIM REAPERS','TM VENGEANCE','SPARTANS','MIGHTY KINGS','ZORROX FC','GRACIAS','UNTOUCHABLES FC','MADBOMBS','PRIME SANTOS','PRIME UNITED FC'];
+     var team=teams.find(function(t){return top.html.indexOf(t)>=0});
+     if(top.id==='pw-team-pop'&&team){
+       el.remove();
+       var img=document.querySelector('img[alt="'+team+' logo"]');
+       if(img)img.click();
+     }else{
+       el.innerHTML=top.html;
+       var x=el.querySelector('#pw-x,#pw-sx');
+       if(x)x.onclick=function(){el.remove()};
+       var q=el.querySelector('#pw-q');
+       if(q){q.oninput=function(){var ev=new Event('input');}; }
+     }
+   }
+ }
+ setTimeout(function(){restoring=false},400);
+});
+})();
+</script>
 </body></html>
