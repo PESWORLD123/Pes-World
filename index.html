@@ -269,7 +269,7 @@ const CLEAN_SHEETS = ranked("cs").map((s) => statEntry(s, `${s.cs} CS`));
 const TITLES = {
   home: "Pes World — Season 22",
   database: "Pes World Database",
-  compare: "Compare",
+  compare: "Compare Players",
   ballonTeam: "Team Tour Ballon d'Or",
   ballonSolo: "Solo Tour Ballon d'Or",
   achievements: "Records",
@@ -686,7 +686,7 @@ function Drawer({ go, close, view }) {
     return ()=>clearTimeout(t);
   },[view]);
   const groups = [
-{items:[{ v: "home", label: "Home", sub: "Solo Tour ongoing", icon: jsxDEV(HomeIcon,{size:24},undefined,false,undefined,this) },{ v: "compare", label: "Compare", sub: "Two players, head to head", icon: jsxDEV(GitCompareArrows,{size:24},undefined,false,undefined,this) }]},
+{items:[{ v: "home", label: "Home", sub: "Solo Tour ongoing", icon: jsxDEV(HomeIcon,{size:24},undefined,false,undefined,this) },{ v: "compare", label: "Compare Players", sub: "Two players, head to head", icon: jsxDEV(GitCompareArrows,{size:24},undefined,false,undefined,this) }]},
 {heading:"Tournaments",items:[{ v: "solo", label: "Solo Tour", sub: "Ongoing · 100 players · Group + Knockout", icon: jsxDEV(User,{size:24},undefined,false,undefined,this) },{ v: "team", label: "Team Tour", sub: "Season 22 · 10 teams", icon: jsxDEV(Users,{size:24},undefined,false,undefined,this) }]},
 {heading:"Solo Tour Awards",items:[{ v: "soloBoot", label: "Golden Boot", sub: leader("gf"," goals"), icon: jsxDEV(Footprints,{size:24},undefined,false,undefined,this) },{ v: "soloBest", label: "Best Player", sub: leader("pts"," pts"), icon: jsxDEV(Sparkles,{size:24},undefined,false,undefined,this) },{ v: "soloClean", label: "Clean Sheet", sub: leader("cs"," CS"), icon: jsxDEV(Hand,{size:24},undefined,false,undefined,this) },{ v: "ballonSolo", label: "Ballon d'Or", sub: leader("ballon",""), icon: jsxDEV(Star,{size:24},undefined,false,undefined,this) }]},
 {heading:"Team Tour Awards",items:[{ v: "boot", label: "Golden Boot", sub: "Season 22 scoring race", icon: jsxDEV(Footprints,{size:24},undefined,false,undefined,this) },{ v: "ball", label: "Golden Ball", sub: "Season 22 best player race", icon: jsxDEV(CircleDot,{size:24},undefined,false,undefined,this) },{ v: "clean", label: "Clean Sheet", sub: "Season 22 · all 120 ranked", icon: jsxDEV(Hand,{size:24},undefined,false,undefined,this) },{ v: "ballonTeam", label: "Ballon d'Or", sub: "Season 22 · " + leadLine("ballon", ""), icon: jsxDEV(Star,{size:24},undefined,false,undefined,this) }]},
@@ -1089,7 +1089,7 @@ function Home({ go }) {
               
               jsxDEV(QuickCard, {
                 icon: jsxDEV(GitCompareArrows, {}, undefined, false, undefined, this),
-                title: "Compare",
+                title: "Compare Players",
                 sub: "View →",
                 onClick: () => go("compare")
               }, undefined, false, undefined, this),
@@ -1106,10 +1106,10 @@ function Home({ go }) {
                 onClick: () => go("ballonSolo")
               }, undefined, false, undefined, this),
               jsxDEV(QuickCard, {
-                icon: jsxDEV(Hand, {}, undefined, false, undefined, this),
-                title: "Clean Sheet",
+                icon: jsxDEV(Trophy, {}, undefined, false, undefined, this),
+                title: "Player Trophies",
                 sub: "View →",
-                onClick: () => go("clean")
+                onClick: () => go("trophies")
               }, undefined, false, undefined, this)
             ]
           }, undefined, true, undefined, this)
@@ -3660,13 +3660,14 @@ d.querySelector("#pw-login").onclick=async()=>{const pw=d.querySelector("#pw-pas
 for(const email of ["adhil@pesworld.com","busthan@pesworld.com"]){try{const r=await fetch(URL_+"/auth/v1/token?grant_type=password",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({email,password:pw})});const j=await r.json();if(r.ok&&j.access_token){token=j.access_token;uid=j.user.id;refresh=j.refresh_token||"";localStorage.setItem("pw_token",token);localStorage.setItem("pw_uid",uid);localStorage.setItem("pw_refresh",refresh);await panel();return}}catch(e){}}
 m.textContent="Wrong password."};}
 async function panel(){await loadState();try{const a=await api("/rest/v1/admins?user_id=eq."+uid+"&select=role");if(!a.length)throw 0;isOwner=a[0].role==="owner"}catch(e){loginPage("This account is not an admin.");return}
-let rows=FIXES[curMD].map((f,i)=>{const s=state.scores[curMD===1?i+1:curMD+"-"+(i+1)]||["",""];return '<div class="pw-card" data-saved="'+(s[0]===""||s[0]==null?0:1)+'" data-search="'+(f[0]+' '+f[1]).toLowerCase()+'"><div style="color:#e8b923;font-size:12px;font-weight:800">MATCH '+(i+1)+'</div><div class="pw-row"><span class="pw-name pw-right">'+f[0]+'</span><input class="pw-in" id="a'+i+'" type="number" min="0" value="'+s[0]+'"><b>–</b><input class="pw-in" id="b'+i+'" type="number" min="0" value="'+s[1]+'"><span class="pw-name">'+f[1]+'</span></div><button class="pw-btn" style="width:100%;margin-top:10px" data-save="'+i+'">Save &amp; Publish</button></div>'}).join("");
+let rows=FIXES[curMD].map((f,i)=>{const s=state.scores[curMD===1?i+1:curMD+"-"+(i+1)]||["",""];const saved=!(s[0]===""||s[0]==null);return '<div class="pw-card" data-saved="'+(saved?1:0)+'" data-search="'+(f[0]+' '+f[1]).toLowerCase()+'"><div style="color:#e8b923;font-size:12px;font-weight:800">MATCH '+(i+1)+(saved?' · <span style="color:#4ade80">PUBLISHED ✓ 🔒</span>':'')+'</div><div class="pw-row"><span class="pw-name pw-right">'+f[0]+'</span><input class="pw-in" id="a'+i+'" type="number" min="0" value="'+s[0]+'"'+(saved?' disabled style="opacity:.55"':'')+'><b>–</b><input class="pw-in" id="b'+i+'" type="number" min="0" value="'+s[1]+'"'+(saved?' disabled style="opacity:.55"':'')+'><span class="pw-name">'+f[1]+'</span></div>'+(saved?'<div style="display:flex;gap:8px;margin-top:10px"><button class="pw-btn" style="flex:1;background:#14532d;color:#4ade80" disabled>Published ✓</button><button class="pw-ghost" data-edit="'+i+'">Edit</button></div>':'<button class="pw-btn" style="width:100%;margin-top:10px" data-save="'+i+'">Save &amp; Publish</button>')+'</div>'}).join("");
 const d=ov('<div class="pw-row"><button class="pw-ghost" id="pw-back">← Back</button><button class="pw-ghost" id="pw-out">Logout</button></div><h1 style="font-size:42px;margin:24px 0 4px">Admin <span style="color:#e8b923">Panel</span></h1><p style="color:#aaa">Solo Tour · Matchday '+curMD+' · Score editing only</p>'+'<div style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0">'+[1,2,3,4,5,6].map(m=>'<button class="pw-ghost" data-md="'+m+'" style="'+(m===curMD?'background:#e8b923;color:#000;border-color:#e8b923':'')+'">MD'+m+'</button>').join("")+'</div><button class="pw-ghost" id="pw-hist">History</button><input class="pw-pass" id="pw-search" placeholder="🔍 Search player..." style="margin-top:14px"><div style="display:flex;gap:6px;margin:12px 0">'+[["all","All"],["pending","Pending"],["published","Published"]].map(x=>{const n=x[0]==="all"?50:FIXES[curMD].filter((f,i)=>{const sc=state.scores[curMD===1?i+1:curMD+"-"+(i+1)];return x[0]==="published"?!!sc:!sc}).length;return '<button class="pw-ghost" data-filter="'+x[0]+'" style="flex:1'+(x[0]==="all"?';background:#e8b923;color:#000;border-color:#e8b923':'')+'">'+x[1]+' ('+n+')</button>'}).join("")+'</div><div id="pw-list">'+rows+"</div>");
 d.querySelector("#pw-back").onclick=closeOv;d.querySelector("#pw-out").onclick=()=>{token="";uid="";refresh="";localStorage.removeItem("pw_token");localStorage.removeItem("pw_uid");localStorage.removeItem("pw_refresh");closeOv()};
 d.querySelector("#pw-hist").onclick=historyPage;d.querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>{curMD=+b.dataset.md;panel()});let curFilter="all";const applyFilter=()=>{const q=d.querySelector("#pw-search").value.trim().toLowerCase();d.querySelectorAll("[data-search]").forEach(c=>{const okF=curFilter==="all"||(curFilter==="published"?c.dataset.saved==="1":c.dataset.saved==="0");c.style.display=okF&&c.dataset.search.includes(q)?"":"none"})};
 d.querySelector("#pw-search").oninput=applyFilter;
 d.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{curFilter=b.dataset.filter;d.querySelectorAll("[data-filter]").forEach(x=>{const on=x===b;x.style.background=on?"#e8b923":"";x.style.color=on?"#000":"";x.style.borderColor=on?"#e8b923":""});applyFilter()});
-d.querySelectorAll("[data-save]").forEach(btn=>btn.onclick=async()=>{const i=+btn.dataset.save,a=d.querySelector("#a"+i).value,b=d.querySelector("#b"+i).value;
+const bindEdit=()=>d.querySelectorAll("[data-edit]").forEach(eb=>eb.onclick=()=>{const i=+eb.dataset.edit;const card=eb.closest(".pw-card");card.querySelectorAll("input").forEach(x=>{x.disabled=false;x.style.opacity=""});const pb=card.querySelector(".pw-btn");pb.disabled=false;pb.style.background="";pb.style.color="";pb.style.width="100%";pb.textContent="Update & Publish";pb.dataset.save=i;eb.remove();bindSave()});
+const bindSave=()=>d.querySelectorAll("[data-save]").forEach(btn=>btn.onclick=async()=>{const i=+btn.dataset.save,a=d.querySelector("#a"+i).value,b=d.querySelector("#b"+i).value;
 if(a===""||b===""){alert("Enter both scores.");return}
 btn.disabled=true;btn.textContent="Saving...";
 try{const latest=await api("/rest/v1/site_state?id=eq.solo&select=data",{pub:true});state=(latest[0]&&latest[0].data)||{scores:{}};if(!state.scores)state.scores={};
@@ -3674,7 +3675,7 @@ const before=JSON.parse(JSON.stringify(state));state.scores[curMD===1?i+1:curMD+
 const saved=await api("/rest/v1/site_state?id=eq.solo",{method:"PATCH",body:JSON.stringify({data:state,updated_by:uid,updated_at:new Date().toISOString()})});
 if(!saved||!saved.length)throw new Error("Database did not update. Login again and retry.");
 await api("/rest/v1/history",{method:"POST",body:JSON.stringify({actor_id:uid,actor_name:"Admin",action:"MD"+curMD+" "+FIXES[curMD][i][0]+" "+a+"-"+b+" "+FIXES[curMD][i][1],state_id:"solo",before_data:before,after_data:state})});
-btn.closest(".pw-card").dataset.saved="1";const t=document.createElement("div");t.textContent="Published ✓";t.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:1000;background:#e8b923;color:#000;font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.5)";document.body.appendChild(t);setTimeout(()=>t.remove(),2000);const fx=document.getElementById("pw-fixtures");if(fx){fx.remove();addFixtures()}}catch(e){alert("Save failed: "+e.message)}btn.disabled=false;btn.textContent="Save & Publish"});}
+btn.closest(".pw-card").dataset.saved="1";const t=document.createElement("div");t.textContent="Published ✓";t.style.cssText="position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:1000;background:#e8b923;color:#000;font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,.5)";document.body.appendChild(t);setTimeout(()=>t.remove(),2000);const card2=btn.closest(".pw-card");if(card2){card2.dataset.saved="1";card2.querySelectorAll("input").forEach(x=>{x.disabled=true;x.style.opacity=".55"});btn.disabled=true;btn.textContent="Published ✓";btn.style.background="#14532d";btn.style.color="#4ade80";btn.removeAttribute("data-save");const eb=document.createElement("button");eb.className="pw-ghost";eb.textContent="Edit";eb.dataset.edit=i;btn.parentElement.style.display="flex";btn.parentElement.style.gap="8px";btn.style.flex="1";btn.after(eb);bindEdit();applyFilter()}const fx=document.getElementById("pw-fixtures");if(fx){fx.remove();addFixtures()}}catch(e){alert("Save failed: "+e.message)}if(btn.textContent!=="Published ✓"){btn.disabled=false;btn.textContent=btn.dataset.save&&d.querySelector("#a"+btn.dataset.save).disabled?"Published ✓":"Save & Publish"}});bindSave();bindEdit();}
 async function historyPage(){let h=[];try{h=await api("/rest/v1/history?select=*&order=created_at.desc&limit=50")}catch(e){}
 const d=ov('<button class="pw-ghost" id="pw-back">← Admin Panel</button><h1 style="font-size:38px">History</h1>'+(h.length?h.map(x=>'<div class="pw-card"><b>'+x.action+'</b><div style="color:#aaa;font-size:13px">Admin · '+new Date(x.created_at).toLocaleString()+(x.undone_at?" · Undone":"")+'</div>'+(!x.undone_at&&(isOwner||x.actor_id===uid)?'<button class="pw-btn" style="margin-top:10px" data-undo="'+x.id+'">Undo</button>':"")+"</div>").join(""):'<p style="color:#aaa">No edits yet.</p>'));
 d.querySelector("#pw-back").onclick=panel;
