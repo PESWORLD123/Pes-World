@@ -1090,25 +1090,25 @@ function Home({ go }) {
               jsxDEV(QuickCard, {
                 icon: jsxDEV(GitCompareArrows, {}, undefined, false, undefined, this),
                 title: "Compare",
-                sub: "Player vs player",
+                sub: "View →",
                 onClick: () => go("compare")
               }, undefined, false, undefined, this),
               jsxDEV(QuickCard, {
                 icon: jsxDEV(Star, {}, undefined, false, undefined, this),
                 title: "Ballon d'Or — Team Tour",
-                sub: "Season 22 · APRU leads",
+                sub: "View →",
                 onClick: () => go("ballonTeam")
               }, undefined, false, undefined, this),
               jsxDEV(QuickCard, {
                 icon: jsxDEV(Star, {}, undefined, false, undefined, this),
                 title: "Ballon d'Or — Solo Tour",
-                sub: "Separate award · coming soon",
+                sub: "View →",
                 onClick: () => go("ballonSolo")
               }, undefined, false, undefined, this),
               jsxDEV(QuickCard, {
                 icon: jsxDEV(Hand, {}, undefined, false, undefined, this),
                 title: "Clean Sheet",
-                sub: "Season 22 · all 120 players ranked",
+                sub: "View →",
                 onClick: () => go("clean")
               }, undefined, false, undefined, this)
             ]
@@ -2833,7 +2833,7 @@ function TeamTour({ go }) {
                         className: "text-xs text-[var(--muted)]",
                         children: [
                           t.squad.length,
-                          " players"
+                          " players · tap a player for stats"
                         ]
                       }, undefined, true, undefined, this)
                     ]
@@ -2845,17 +2845,21 @@ function TeamTour({ go }) {
                 ]
               }, undefined, true, undefined, this),
               open && jsxDEV("ol", {
-                className: "grid grid-cols-1 gap-x-4 border-t border-[var(--line)] px-4 py-3 min-[480px]:grid-cols-2",
+                className: "grid grid-flow-col grid-rows-6 grid-cols-2 gap-2 border-t border-[var(--line)] px-3 py-3",
                 children: t.squad.map((p, i) => jsxDEV("li", {
-                  className: "flex gap-2 border-b border-[var(--line)] py-2 text-sm last:border-0",
+                  className: "flex cursor-pointer items-center gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--surface2)] px-2 py-2.5 text-[13px] active:border-[var(--gold)]",
                   children: [
                     jsxDEV("span", {
                       className: "mono w-6 text-[var(--muted)]",
                       children: i + 1
                     }, undefined, false, undefined, this),
                     jsxDEV("span", {
-                      className: "font-semibold [overflow-wrap:anywhere]",
+                      className: "min-w-0 flex-1 font-semibold leading-tight [overflow-wrap:anywhere]",
                       children: p
+                    }, undefined, false, undefined, this),
+                    jsxDEV("span", {
+                      className: "shrink-0 font-black text-[var(--gold)]",
+                      children: "›"
                     }, undefined, false, undefined, this)
                   ]
                 }, i, true, undefined, this))
@@ -3842,7 +3846,7 @@ function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function logo(team){var img=document.querySelector('img[alt="'+team+' logo"]');return img?img.src:''}
 function closePop(){var e=document.getElementById('pw-team-pop');if(e)e.remove()}
 function show(html){closePop();var d=document.createElement('div');d.id='pw-team-pop';d.innerHTML='<div class="box">'+html+'</div>';d.onclick=function(e){if(e.target===d)closePop()};document.body.appendChild(d);return d}
-function playerPop(name,team,back){
+function playerPop(name,team,back){ window.__pwPlayerPop=playerPop;
  var p=D.players.find(function(x){return x.name===name&&x.team===team});if(!p)return;
  function rank(k){var a=D.players.slice().sort(function(x,y){return y[k]-x[k]||y.bal-x.bal});return a.findIndex(function(x){return x.name===name&&x.team===team})+1}
  var ms=(D.pm[name+'|'+team]||[]).slice().map(function(m){var f=D.fix.find(function(x){return (x.home===team&&x.away===m[1])||(x.away===team&&x.home===m[1])});return {m:m,md:f?f.md:0}}).sort(function(a,b){return b.md-a.md}).map(function(o){var m=o.m;var r=m[2]>m[3]?'W':m[2]<m[3]?'L':'D';return '<div class="row"><span class="badge '+r+'">'+r+'</span><span><b>VS '+esc(m[0])+'</b><br><span class="mut">MD'+o.md+' · '+esc(m[1])+'</span></span><span class="score">'+m[2]+'–'+m[3]+'</span></div>'}).join('');
@@ -3882,7 +3886,8 @@ document.addEventListener('click',function(e){
    el=el.parentElement;
  }
  // player name in Teams & Players: exact player name, team from nearby expanded section
- var txt2=(e.target.textContent||'').trim();
+ var row0=e.target.closest('li'); if(!row0)return;
+ var txt2=(row0.textContent||'').trim().replace(/^\d+\s*/,'').replace(/›\s*$/,'').trim();
  var mainTxt=(document.querySelector('main')||document.body).innerText||'';
  if(!/Teams & Players/i.test(mainTxt))return;
  var cand=D.players.filter(function(p){return p.name===txt2});
@@ -3934,11 +3939,7 @@ function openSearch(){
   res.innerHTML=out.slice(0,40).map(function(o,i){return '<div class="row" data-i="'+i+'" style="cursor:pointer"><span><b>'+esc(o.name)+'</b><br><span style="color:#e8b923;font-size:12px;font-weight:800">'+esc(o.label)+'</span></span></div>'}).join('')||'<p class="mut">No player found</p>';
   res.querySelectorAll('[data-i]').forEach(function(el){el.onclick=function(){var o=out[+el.getAttribute('data-i')];
     if(o.solo){soloPop(o.name)}
-    else{closePop();var img=document.querySelector('img[alt="'+o.team+' logo"]');
-      // trigger team popup then squad player
-      if(img)img.click();
-      setTimeout(function(){var pop=document.getElementById('pw-team-pop');if(pop){var el2=pop.querySelector('[data-player="'+o.name+'"]');if(el2)el2.click()}},100);
-    }}});
+    else{closePop();if(window.__pwPlayerPop)window.__pwPlayerPop(o.name,o.team,false);}}});
  }
  q.oninput=render;render();setTimeout(function(){q.focus()},50);
 }
