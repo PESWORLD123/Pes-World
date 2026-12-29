@@ -3765,7 +3765,7 @@ function makePoster(){
   x.strokeStyle='rgba(232,185,35,.55)';x.lineWidth=2;x.beginPath();x.moveTo(70,218);x.lineTo(1010,218);x.stroke();
   if(d.soloTable){
    x.textAlign='left';x.fillStyle='#e8b923';x.font='800 29px Arial';x.fillText('DIRECT TO ROUND OF 32',70,258);
-   x.textAlign='center';x.fillStyle='#999';x.font='700 22px Arial';['P','W','D','L','GD'].forEach(function(h,j){x.fillText(h,[590,650,710,770,835][j],258);});xx.fillStyle='#e8b923';x.fillText('PTS',946,258);x.textAlign='left';
+   x.textAlign='center';x.fillStyle='#999';x.font='700 22px Arial';['P','W','D','L','GD'].forEach(function(h,j){x.fillText(h,[590,650,710,770,835][j],258);});x.fillStyle='#e8b923';x.fillText('PTS',946,258);x.textAlign='left';
    var sy=320;
    d.rows.slice(0,16).forEach(function(r,i){
     x.fillStyle=i%2?'rgba(255,255,255,.03)':'rgba(232,185,35,.13)';x.fillRect(64,sy-30,952,42);
