@@ -3765,7 +3765,7 @@ function makePoster(){
   x.strokeStyle='rgba(232,185,35,.55)';x.lineWidth=2;x.beginPath();x.moveTo(70,218);x.lineTo(1010,218);x.stroke();
   if(d.soloTable){
    x.textAlign='left';x.fillStyle='#e8b923';x.font='800 29px Arial';x.fillText('DIRECT TO ROUND OF 32',70,258);
-   x.textAlign='center';x.fillStyle='#999';x.font='700 22px Arial';['P','W','D','L','GD'].forEach(function(h,j){x.fillText(h,[590,650,710,770,835][j],258);});x.textAlign='left';
+   x.textAlign='center';x.fillStyle='#999';x.font='700 22px Arial';['P','W','D','L','GD'].forEach(function(h,j){x.fillText(h,[590,650,710,770,835][j],258);});xx.fillStyle='#e8b923';x.fillText('PTS',946,258);x.textAlign='left';
    var sy=320;
    d.rows.slice(0,16).forEach(function(r,i){
     x.fillStyle=i%2?'rgba(255,255,255,.03)':'rgba(232,185,35,.13)';x.fillRect(64,sy-30,952,42);
@@ -3784,7 +3784,8 @@ function makePoster(){
     x.textAlign='right';x.fillStyle='#e8b923';x.font='900 26px Arial';x.fillText(r.cols[5],xx+442,yy);x.textAlign='left';
    });
   }else if(d.table){
-   var ty=292;
+   x.textAlign='center';x.fillStyle='#999';x.font='700 24px Arial';['P','W','D','L','GD'].forEach(function(h,j){x.fillText(h,[565,625,685,745,810][j],262);});x.textAlign='left';
+   var ty=322;
    d.rows.forEach(function(r,i){
     x.fillStyle=i===0?'rgba(232,185,35,.16)':(i%2?'rgba(255,255,255,.03)':'rgba(255,255,255,0)');x.fillRect(64,ty-42,952,74);
     hex(112,ty-6,36,i===0?'#e8b923':null);x.textAlign='center';x.fillStyle=i===0?'#000':'#fff';x.font='900 32px Arial';x.fillText(r.rank,112,ty+5);
@@ -3798,10 +3799,7 @@ function makePoster(){
   d.rows.forEach(function(r,i){
    x.fillStyle=i===0?'rgba(232,185,35,.16)':(i%2?'rgba(255,255,255,.03)':'rgba(255,255,255,0)');x.fillRect(64,y-42,952,78);
    hex(112,y-4,37,i===0?'#e8b923':null);x.textAlign='center';x.fillStyle=i===0?'#000':'#fff';x.font='900 33px Arial';x.fillText(r.rank,112,y+7);
-   x.beginPath();x.arc(198,y-4,31,0,7);x.strokeStyle='#e8b923';x.lineWidth=2.5;x.stroke();
-   var ini=r.name.split(/\s+/).map(function(w){return w[0];}).join('').slice(0,2).toUpperCase();
-   x.fillStyle='#fff';x.font='800 '+(ini.length>1?24:30)+'px Arial';x.fillText(ini,198,y+6);
-   x.textAlign='left';x.fillStyle='#fff';x.font='800 37px Arial';x.fillText(fit(r.name,470),252,y+(r.sub?-2:8));
+   x.textAlign='left';x.fillStyle='#fff';x.font='800 37px Arial';x.fillText(fit(r.name,560),172,y+(r.sub?-2:8));
    if(r.sub){x.fillStyle='#aaa';x.font='400 24px Arial';x.fillText(r.sub.replace(' · Season 22','').slice(0,42),252,y+30);}
    var parts=String(r.value).trim().split(/\s+/);badge(822,y-42,194,78,parts[0],parts.slice(1).join(' '));
    y+=86;
