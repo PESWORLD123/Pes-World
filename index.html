@@ -2731,11 +2731,13 @@ const TEAM_FIX = TEAM_FIX_RAW.split("\n").map((line) => {
     played: pairs.length > 0 };
 });
 function TeamFixtures() {
+  const resultMds = [...new Set(TEAM_FIX.filter((m) => m.played).map((m) => m.md))].sort((a,b) => a-b);
+  const fixtureMds = [...new Set(TEAM_FIX.filter((m) => !m.played).map((m) => m.md))].sort((a,b) => a-b);
   const [tab, setTab] = useState("results");
-  const [md, setMd] = useState(7);
+  const [md, setMd] = useState(resultMds[resultMds.length-1] || fixtureMds[0] || 1);
   const [open, setOpen] = useState(null);
   const h = (t, p, ...c) => jsxDEV(t, { ...p, children: c.length === 1 ? c[0] : c }, undefined, false, undefined, undefined);
-  const mds = tab === "results" ? [1,2,3,4,5,6,7] : [8,9];
+  const mds = tab === "results" ? resultMds : fixtureMds;
   const matches = TEAM_FIX.filter((m) => m.md === md);
   const side = (team, align, win) => h("div", { className: "flex min-w-0 flex-col gap-1.5 " + (align === "r" ? "items-end text-right" : "items-start") },
     jsxDEV(TeamLogo, { team, cls: "h-11 w-11 rounded-xl object-cover sm:h-12 sm:w-12" }, undefined, false, undefined, undefined),
@@ -2743,14 +2745,14 @@ function TeamFixtures() {
   return h("div", {},
     h("div", { className: "mt-4 grid grid-cols-2 gap-1 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-1" },
       [["results","Results"],["fixtures","Fixtures"]].map(([v,label]) => h("button", { key: v,
-        onClick: () => { setTab(v); setMd(v === "results" ? 7 : 8); setOpen(null); },
+        onClick: () => { setTab(v); setMd(v === "results" ? (resultMds[resultMds.length-1] || 1) : (fixtureMds[0] || 1)); setOpen(null); },
         className: "rounded-xl py-2.5 text-sm font-extrabold " + (tab === v ? "bg-[var(--gold)] text-black" : "text-[var(--muted)]") }, label))),
     h("div", { className: "mt-3 flex gap-2 overflow-x-auto pb-1" },
       mds.map((n) => h("button", { key: n, onClick: () => { setMd(n); setOpen(null); },
         className: "shrink-0 rounded-full border px-4 py-2 text-sm font-extrabold " + (md === n ? "border-[var(--gold)] bg-[var(--volt-dim)] text-[var(--gold)]" : "border-[var(--line)] text-[var(--muted)]") },
-        "MD" + n + (n === 8 ? " · Next" : "")))),
+        "MD" + n + (tab === "fixtures" && n === fixtureMds[0] ? " · Next" : "")))),
     h("p", { className: "mt-2 text-xs font-bold uppercase tracking-widest text-[var(--muted)]" },
-      "1st Leg · Matchday " + md + (md <= 7 ? " · Full Time" : " · Upcoming")),
+      "1st Leg · Matchday " + md + (resultMds.includes(md) ? " · Full Time" : " · Upcoming")),
     h("section", { className: "mt-3 space-y-2.5", "aria-label": "Team Tour matchday " + md },
       matches.map((m, i) => {
         const isOpen = open === i;
