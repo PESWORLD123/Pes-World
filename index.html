@@ -338,7 +338,7 @@ function App() {
   };
   useEffect(() => {
     history.replaceState({view:"home"}, "", "#home");
-    const onPop = (e) => { setMenu(!!(e.state && e.state.menu)); setView((e.state && e.state.view) || "home"); window.scrollTo({top:0}); };
+    const onPop = (e) => { if (!e.state || e.state.pwPop || !e.state.view) return; setMenu(!!e.state.menu); setView(e.state.view); window.scrollTo({top:0}); };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
