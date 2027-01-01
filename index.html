@@ -4303,10 +4303,10 @@ function inject(){
  if(!isSolo&&ko)ko.remove();
  if(!isHome&&badge)badge.remove();
  if(isSolo&&!document.getElementById('pw-ko')){
-   var page=main.children[0];
-   if(page){
+   var btn=[].slice.call(main.querySelectorAll('button')).filter(function(x){return x.textContent.indexOf('Tour Format')>=0})[0];
+   if(btn&&btn.parentNode){
      var d=document.createElement('div');d.id='pw-ko';d.innerHTML=koHtml();
-     page.insertBefore(d,page.children[1]||null);bind(d);
+     btn.parentNode.insertBefore(d,btn);bind(d);
    }
  }
  if(isHome&&!document.getElementById('pw-ko-badge')){
