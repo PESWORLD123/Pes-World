@@ -1,3 +1,54 @@
+function inject(){
+ var hash=location.hash.replace('#','');
+ var main=document.querySelector('main')||document.body;
+ var ko=document.getElementById('pw-ko'),badge=document.getElementById('pw-ko-badge');
+ if(hash!=='solo'&&ko)ko.remove();
+ if(hash!=='home'&&hash!==''&&badge)badge.remove();
+ if(hash==='solo'&&!document.getElementById('pw-ko')){
+   var page=main.children[0];
+   if(page){
+     var d=document.createElement('div');d.id='pw-ko';d.innerHTML=koHtml();
+     page.insertBefore(d,page.children[1]||null);bind(d);
+   }
+ }
+ if((hash==='home'||hash==='')&&!document.getElementById('pw-ko-badge')){
+   var b=document.createElement('button');b.id='pw-ko-badge';b.textContent='🏆 SOLO TOUR KNOCKOUT STAGE LIVE ›';
+   b.onclick=function(){location.hash='#solo';setTimeout(function(){var k=document.getElementById('pw-ko');if(k)k.scrollIntoView({behavior:'smooth'})},350)};
+   main.insertBefore(b,main.children[1]||null);
+ }
+ adminInject();
+}
+var KO_SCORES={};
+fetch("https://nqvyscmvfsmfboigpdlj.supabase.co/rest/v1/site_state?id=eq.solo&select=data",{headers:{apikey:"sb_publishable_Z4isf-ckJyl9I8QOCtcxZQ_6zsHa9Ds",Authorization:"Bearer sb_publishable_Z4isf-ckJyl9I8QOCtcxZQ_6zsHa9Ds"}}).then(function(r){return r.json()}).then(function(d){KO_SCORES=(d[0]&&d[0].data&&d[0].data.scores)||{};var k=document.getElementById('pw-ko');if(k){k.innerHTML=koHtml();bind(k)}}).catch(function(){});
+function adminInject(){
+ var ov=document.querySelector('.pw-ov'); if(!ov||document.getElementById('pw-ko-admin-btn'))return;
+ var list=ov.querySelector('#pw-list'); if(!list)return;
+ var btn=document.createElement('button');btn.id='pw-ko-admin-btn';btn.className='pw-ghost';
+ btn.textContent='🏆 Knockout';btn.style.cssText='margin:0 0 12px;border-color:#e8b923;color:#e8b923';
+ list.parentNode.insertBefore(btn,list);
+ btn.onclick=function(){
+   btn.style.background='#e8b923';btn.style.color='#000';
+   list.innerHTML='<p style="color:#aaa;font-size:13px;margin:0 0 12px">Road to Round of 32 · score save cheythal points table update aavilla, goals awards-ilekk mathram kerum</p>'+ROAD.map(function(m,i){
+     var sc=KO_SCORES['KO-'+(i+1)]||['',''];
+     return '<div class="pw-card"><div style="color:#e8b923;font-size:12px;font-weight:800">KNOCKOUT '+(i+1)+'</div><div class="pw-row"><span class="pw-name pw-right">'+m[0]+' '+m[1]+'</span><input class="pw-in" id="koa'+i+'" type="number" min="0" value="'+sc[0]+'"><b>–</b><input class="pw-in" id="kob'+i+'" type="number" min="0" value="'+sc[1]+'"><span class="pw-name">'+m[2]+' '+m[3]+'</span></div><button class="pw-btn" style="width:100%;margin-top:10px" data-kosave="'+i+'">Save &amp; Publish</button></div>';
+   }).join('');
+   list.querySelectorAll('[data-kosave]').forEach(function(sb){sb.onclick=async function(){
+     var i=+sb.dataset.kosave,a=document.getElementById('koa'+i).value,b=document.getElementById('kob'+i).value;
+     if(a===''||b===''){alert('Enter both scores.');return}
+     if(+a===+b){alert('Knockout-il draw illa bro, winner score idu.');return}
+     sb.disabled=true;sb.textContent='Saving...';
+     try{
+       var KEY="sb_publishable_Z4isf-ckJyl9I8QOCtcxZQ_6zsHa9Ds",tok=localStorage.getItem('pw_token')||KEY;
+       var r=await fetch("https://nqvyscmvfsmfboigpdlj.supabase.co/rest/v1/site_state?id=eq.solo&select=data",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+       var d=await r.json(),state=(d[0]&&d[0].data)||{scores:{}};if(!state.scores)state.scores={};
+       state.scores['KO-'+(i+1)]=[+a,+b];KO_SCORES=state.scores;
+       var r2=await fetch("https://nqvyscmvfsmfboigpdlj.supabase.co/rest/v1/site_state?id=eq.solo",{method:"PATCH",headers:{apikey:KEY,Authorization:"Bearer "+tok,"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({data:state,updated_at:new Date().toISOString()})});
+       var saved=await r2.json();if(!r2.ok||!saved.length)throw new Error('Database did not update. Login again and retry.');
+       sb.textContent='Published ✓';sb.style.background='#14532d';sb.style.color='#4ade80';
+     }catch(e){alert('Save failed: '+e.message);sb.disabled=false;sb.textContent='Save & Publish'}
+   }});
+ };
+}
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pes World Group</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#060606"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><script>window.__pwInstallPrompt=null;window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__pwInstallPrompt=e;});window.addEventListener("appinstalled",function(){window.__pwInstallPrompt=null;});</script><script src="https://cdn.tailwindcss.com"></script><script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script><script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script><style>@import url('https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,800;1,900&family=Oswald:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Great+Vibes&display=swap');
 
 
@@ -3280,6 +3331,12 @@ function useSoloStats(){
     if(y===0)a.cs++; if(x===0)b.cs++;
     if(x>y){a.w++;b.l++;a.pts+=3}else if(x<y){b.w++;a.l++;b.pts+=3}else{a.d++;b.d++;a.pts++;b.pts++}
   });});
+  [["HAWK","ZAHRAN"],["SAFIL","GRAFTO"],["ABID","YASEEN"],["MUHAMMED","ZIYAN"],["ANANDHU","RISHAN"],["SULTHAN","JUMAN"],["TENZ","FARHAN"],["RAJVA","SREEHARI PV"],["HADIN","PLATO"],["SAHAD","EL BICHOOO"],["MATHAAYI","ZLATAN"],["SAVAD","JASI"],["TOBY","HISHAM"],["SUHAIL","RASLEEF"],["XABII","AYMVZN"],["ZIIDDHH","RAMZAN"]].forEach((f,i)=>{
+    const sc=scores["KO-"+(i+1)]; if(!sc) return;
+    const a=map[alias(f[0])],b=map[alias(f[1])]; if(!a||!b) return;
+    a.gf+=+sc[0];a.ga+=+sc[1];b.gf+=+sc[1];b.ga+=+sc[0];
+    if(+sc[1]===0)a.cs++; if(+sc[0]===0)b.cs++;
+  });
   const list=Object.values(map).map(p=>({...p,gd:p.gf-p.ga,ballon:p.pts+p.gf*0.5+p.cs}));
   return {scores,list};
 }
@@ -4273,13 +4330,13 @@ window.addEventListener('popstate',function(e){
 var TOP16=[[1,'SAMIL'],[2,'ASHI'],[3,'APRU'],[4,'ARN'],[5,'CHIFUYU'],[6,'NIBIN'],[7,'NUHMAN'],[8,'AHRAS'],[9,'M4RVEL'],[10,'SHADHUS'],[11,'ORIN'],[12,'GINGERPELE'],[13,'AURAFARMER'],[14,'AATISH'],[15,'FENBOY'],[16,'CHETAS PAUL']];
 var ROAD=[[17,'HAWK',18,'ZAHRAN'],[19,'SAFIL',20,'GRAFTO'],[21,'ABID',22,'YASEEN'],[23,'MUHAMMED',24,'ZIYAN'],[25,'ANANDHU',26,'RISHAN'],[27,'SULTHAN',28,'JUMAN'],[29,'TENZ',30,'FARHAN'],[31,'RAJVA',32,'SREEHARI PV'],[33,'HADIN',34,'PLATO'],[35,'SAHAD',36,'EL BICHOOO'],[37,'MATHAAYI',38,'ZLATAN'],[39,'SAVAD',40,'JASI'],[41,'TOBY',42,'HISHAM'],[43,'SUHAIL',44,'RASLEEF'],[45,'XABII',46,'AYMVZN'],[47,'ZIIDDHH',48,'RAMZAN']];
 window.__pwKO={road:ROAD,scores:{}};
-function matchHtml(m){return '<div class="ko-match"><span class="seed">'+m[0]+'</span>'+m[1]+'<span class="vs">VS</span><span class="seed">'+m[2]+'</span>'+m[3]+'</div>'}
+function matchHtml(m,i){var sc=(typeof KO_SCORES!=='undefined')?KO_SCORES['KO-'+(i+1)]:null;var mid=sc?('<span class="vs" style="color:#e8b923;font-size:17px">'+sc[0]+' – '+sc[1]+'</span>'):'<span class="vs">VS</span>';return '<div class="ko-match"><span class="seed">'+m[0]+'</span>'+m[1]+mid+'<span class="seed">'+m[2]+'</span>'+m[3]+'</div>'}
 function round(title,sub,body,open){
  return '<div class="ko-round"><button class="ko-rhead"><span>'+title+' <small>'+sub+'</small></span><span>'+(open?'⌃':'⌄')+'</span></button><div class="ko-body" style="display:'+(open?'block':'none')+'">'+body+'</div></div>'}
 function koHtml(){
  var top='<div class="ko-top">'+TOP16.map(function(p){return '<div><span class="seed">'+p[0]+'</span>'+p[1]+'</div>'}).join('')+'</div>';
  var tbd=function(n){var h='';for(var i=0;i<n;i++)h+='<div class="ko-match">TBD<span class="vs">VS</span>TBD</div>';return h};
- return '<div class="ko-head"><b>KNOCKOUT <span>STAGE</span> 🏆</b><p>Top 16 qualified directly for Round of 32 · Single leg · Penalties on</p>'+top+'</div>'
+ return '<div class="ko-head"><b>KNOCKOUT <span>STAGE</span> 🏆</b><p>Top 16 qualified directly for Round of 32</p>'+top+'</div>'
  +round('ROAD TO ROUND OF 32','16 matches',ROAD.map(matchHtml).join(''),true)
  +round('ROUND OF 32','Fixture coming soon',tbd(16),false)
  +round('ROUND OF 16','',tbd(8),false)
