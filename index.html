@@ -4295,19 +4295,21 @@ function koHtml(){
 }
 function bind(el){el.querySelectorAll('.ko-rhead').forEach(function(b){b.onclick=function(){var body=b.nextElementSibling;var open=body.style.display!=='none';body.style.display=open?'none':'block';b.lastElementChild.textContent=open?'⌄':'⌃'}})}
 function inject(){
- var hash=location.hash.replace('#','');
  var main=document.querySelector('main')||document.body;
+ var txt=main.innerText||'';
+ var isSolo=txt.indexOf('Tour Format')>=0&&txt.indexOf('Group + Knockout')>=0;
+ var isHome=txt.indexOf('ONGOING IN PES WORLD')>=0;
  var ko=document.getElementById('pw-ko'),badge=document.getElementById('pw-ko-badge');
- if(hash!=='solo'&&ko)ko.remove();
- if(hash!=='home'&&hash!==''&&badge)badge.remove();
- if(hash==='solo'&&!document.getElementById('pw-ko')){
+ if(!isSolo&&ko)ko.remove();
+ if(!isHome&&badge)badge.remove();
+ if(isSolo&&!document.getElementById('pw-ko')){
    var page=main.children[0];
    if(page){
      var d=document.createElement('div');d.id='pw-ko';d.innerHTML=koHtml();
      page.insertBefore(d,page.children[1]||null);bind(d);
    }
  }
- if((hash==='home'||hash==='')&&!document.getElementById('pw-ko-badge')){
+ if(isHome&&!document.getElementById('pw-ko-badge')){
    var b=document.createElement('button');b.id='pw-ko-badge';b.textContent='🏆 SOLO TOUR KNOCKOUT STAGE LIVE ›';
    b.onclick=function(){location.hash='#solo';setTimeout(function(){var k=document.getElementById('pw-ko');if(k)k.scrollIntoView({behavior:'smooth'})},350)};
    main.insertBefore(b,main.children[1]||null);
