@@ -2891,6 +2891,29 @@ const TEAM_FIX = TEAM_FIX_RAW.split("\n").map((line) => {
     ag: pairs.reduce((t, x) => t + x.ag, 0),
     null: p[3] === "NULL", played: pairs.length > 0 || p[3] === "NULL" };
 });
+
+// MD10 onwards: table + awards update automatically from results
+TEAM_FIX.filter(m=>m.md>=10&&m.played&&!m.null).forEach(m=>{
+  const H=STANDINGS.find(t=>t.team===m.home),A=STANDINGS.find(t=>t.team===m.away);
+  if(H&&A){H.p++;A.p++;H.gd+=m.hp-m.ap;A.gd+=m.ap-m.hp;
+    if(m.hp>m.ap){H.w++;A.l++;H.pts+=3}else if(m.hp<m.ap){A.w++;H.l++;A.pts+=3}else{H.d++;A.d++;H.pts++;A.pts++}}
+  const alias=n=>n==="RICHU"?"RSE-RICHU":n==="NAHHL"?"RSE NAHHL":n;
+  m.pairs.forEach(x=>{
+    const hp=PLAYERS.find(p=>p.name===alias(x.h)&&p.team===m.home);
+    const ap=PLAYERS.find(p=>p.name===alias(x.a)&&p.team===m.away);
+    if(hp){hp.p++;hp.goals+=x.hg;hp.ga+=x.ag;if(x.ag===0)hp.cs++;
+      if(x.hg>x.ag){hp.w++;hp.pts+=3}else if(x.hg<x.ag)hp.l++;else{hp.d++;hp.pts++}
+      hp.ballon=hp.pts+hp.goals*0.5+hp.cs}
+    if(ap){ap.p++;ap.goals+=x.ag;ap.ga+=x.hg;if(x.hg===0)ap.cs++;
+      if(x.ag>x.hg){ap.w++;ap.pts+=3}else if(x.ag<x.hg)ap.l++;else{ap.d++;ap.pts++}
+      ap.ballon=ap.pts+ap.goals*0.5+ap.cs}
+  });
+});
+STANDINGS.sort((a,b)=>b.pts-a.pts||b.gd-a.gd);
+TOP_SCORERS.splice(0,TOP_SCORERS.length,...ranked("goals").map(s=>statEntry(s,`${s.goals} goal${s.goals===1?"":"s"}`)));
+BEST_PLAYERS.splice(0,BEST_PLAYERS.length,...ranked("pts").map(s=>statEntry(s,`${s.pts} pts`)));
+BALLON_TEAM.splice(0,BALLON_TEAM.length,...ranked("ballon").map(s=>statEntry(s,`${s.ballon} pts`)));
+CLEAN_SHEETS.splice(0,CLEAN_SHEETS.length,...ranked("cs").map(s=>statEntry(s,`${s.cs} CS`)));
 function TeamFixtures() {
   const resultMds = [...new Set(TEAM_FIX.filter((m) => m.played).map((m) => m.md))].sort((a,b) => a-b);
   const fixtureMds = [...new Set(TEAM_FIX.filter((m) => !m.played).map((m) => m.md))].sort((a,b) => a-b);
@@ -4226,6 +4249,61 @@ window.addEventListener('popstate',function(e){
  if(pop){pop.remove();return}
  if(search){search.remove();return}
 });
+})();
+</script>
+
+<style>
+#pw-ko{margin:16px 0;font-family:inherit}
+#pw-ko .ko-head{background:linear-gradient(135deg,#2a2103,#111);border:1px solid rgba(232,185,35,.5);border-radius:20px;padding:18px;text-align:center}
+#pw-ko .ko-head b{font-size:26px;color:#fff;letter-spacing:.02em}#pw-ko .ko-head b span{color:#e8b923}
+#pw-ko .ko-head p{color:#bbb;margin:6px 0 0;font-size:13px}
+#pw-ko .ko-round{margin-top:12px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:#141414;overflow:hidden}
+#pw-ko .ko-rhead{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;color:#fff;padding:14px 16px;font-weight:900;font-size:16px;cursor:pointer;text-align:left}
+#pw-ko .ko-rhead small{color:#e8b923;font-weight:700}
+#pw-ko .ko-body{padding:0 12px 12px}
+#pw-ko .ko-match{display:flex;align-items:center;gap:8px;padding:10px 6px;border-top:1px solid rgba(255,255,255,.07);color:#eee;font-weight:700;font-size:14px}
+#pw-ko .seed{background:#e8b923;color:#000;border-radius:6px;min-width:30px;text-align:center;padding:2px 4px;font-weight:900;font-size:12px}
+#pw-ko .vs{color:#e8b923;font-weight:900;font-size:12px;margin:0 auto}
+#pw-ko .ko-top{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin-top:10px;text-align:left}
+#pw-ko .ko-top div{color:#eee;font-weight:700;font-size:13px;display:flex;gap:8px;align-items:center}
+#pw-ko-badge{display:block;width:100%;margin:12px 0;background:linear-gradient(90deg,#e8b923,#b8860b);color:#000;border:none;border-radius:14px;padding:13px;font-weight:900;font-size:15px;cursor:pointer}
+</style>
+<script>
+(function(){
+var TOP16=[[1,'SAMIL'],[2,'ASHI'],[3,'APRU'],[4,'ARN'],[5,'CHIFUYU'],[6,'NIBIN'],[7,'NUHMAN'],[8,'AHRAS'],[9,'M4RVEL'],[10,'SHADHUS'],[11,'ORIN'],[12,'GINGERPELE'],[13,'AURAFARMER'],[14,'AATISH'],[15,'FENBOY'],[16,'CHETAS PAUL']];
+var ROAD=[[17,'HAWK',18,'ZAHRAN'],[19,'SAFIL',20,'GRAFTO'],[21,'ABID',22,'YASEEN'],[23,'MUHAMMED',24,'ZIYAN'],[25,'ANANDHU',26,'RISHAN'],[27,'SULTHAN',28,'JUMAN'],[29,'TENZ',30,'FARHAN'],[31,'RAJVA',32,'SREEHARI PV'],[33,'HADIN',34,'PLATO'],[35,'SAHAD',36,'EL BICHOOO'],[37,'MATHAAYI',38,'ZLATAN'],[39,'SAVAD',40,'JASI'],[41,'TOBY',42,'HISHAM'],[43,'SUHAIL',44,'RASLEEF'],[45,'XABII',46,'AYMVZN'],[47,'ZIIDDHH',48,'RAMZAN']];
+window.__pwKO={road:ROAD,scores:{}};
+function matchHtml(m){return '<div class="ko-match"><span class="seed">'+m[0]+'</span>'+m[1]+'<span class="vs">VS</span><span class="seed">'+m[2]+'</span>'+m[3]+'</div>'}
+function round(title,sub,body,open){
+ return '<div class="ko-round"><button class="ko-rhead"><span>'+title+' <small>'+sub+'</small></span><span>'+(open?'⌃':'⌄')+'</span></button><div class="ko-body" style="display:'+(open?'block':'none')+'">'+body+'</div></div>'}
+function koHtml(){
+ var top='<div class="ko-top">'+TOP16.map(function(p){return '<div><span class="seed">'+p[0]+'</span>'+p[1]+'</div>'}).join('')+'</div>';
+ var tbd=function(n){var h='';for(var i=0;i<n;i++)h+='<div class="ko-match">TBD<span class="vs">VS</span>TBD</div>';return h};
+ return '<div class="ko-head"><b>KNOCKOUT <span>STAGE</span> 🏆</b><p>Top 16 qualified directly for Round of 32 · Single leg · Penalties on</p>'+top+'</div>'
+ +round('ROAD TO ROUND OF 32','16 matches',ROAD.map(matchHtml).join(''),true)
+ +round('ROUND OF 32','Fixture coming soon',tbd(16),false)
+ +round('ROUND OF 16','',tbd(8),false)
+ +round('QUARTER FINAL','',tbd(4),false)
+ +round('SEMI FINAL','',tbd(2),false)
+ +round('FINAL','🏆',tbd(1),false);
+}
+function bind(el){el.querySelectorAll('.ko-rhead').forEach(function(b){b.onclick=function(){var body=b.nextElementSibling;var open=body.style.display!=='none';body.style.display=open?'none':'block';b.lastElementChild.textContent=open?'⌄':'⌃'}})}
+function inject(){
+ var hash=location.hash.replace('#','');
+ var main=document.querySelector('main')||document.body;
+ if(hash==='solo'&&!document.getElementById('pw-ko')){
+   var d=document.createElement('div');d.id='pw-ko';d.innerHTML=koHtml();
+   main.insertBefore(d,main.children[1]||null);bind(d);
+ }
+ if((hash==='home'||hash==='')&&!document.getElementById('pw-ko-badge')){
+   var b=document.createElement('button');b.id='pw-ko-badge';b.textContent='🏆 SOLO TOUR KNOCKOUT STAGE LIVE ›';
+   b.onclick=function(){location.hash='#solo';setTimeout(function(){var k=document.getElementById('pw-ko');if(k)k.scrollIntoView({behavior:'smooth'})},350)};
+   main.insertBefore(b,main.children[1]||null);
+ }
+}
+new MutationObserver(function(){setTimeout(inject,60)}).observe(document.body,{childList:true,subtree:true});
+window.addEventListener('hashchange',function(){setTimeout(inject,120)});
+setTimeout(inject,400);
 })();
 </script>
 </body></html>
