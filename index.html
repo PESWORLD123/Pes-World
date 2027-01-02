@@ -3934,7 +3934,7 @@ function AdminsPage({ go }) {
   }, undefined, true, undefined, this);
 }
 ReactDOM.createRoot(document.getElementById("root")).render(jsxDEV(App, {}, undefined, false, undefined, this));
-</script><script>(async()=>{try{const V='pw-v53';if(localStorage.getItem(V)!=='1'){if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}localStorage.setItem(V,'1');if(navigator.serviceWorker&&navigator.serviceWorker.controller)location.reload();}}catch(e){}})();</script><script>
+</script><script>(async()=>{try{const V='pw-v54';if(localStorage.getItem(V)!=='1'){if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()));}localStorage.setItem(V,'1');if(navigator.serviceWorker&&navigator.serviceWorker.controller)location.reload();}}catch(e){}})();</script><script>
 (function(){
 const URL_="https://nqvyscmvfsmfboigpdlj.supabase.co",KEY="sb_publishable_Z4isf-ckJyl9I8QOCtcxZQ_6zsHa9Ds";
 const FIX=[["RAMZAN", "FARIZ"], ["RAJVA", "SAHAD"], ["RISHAN", "TENZ"], ["ABID", "ALIM"], ["TOBY", "ZORO"], ["XABII", "MISHAL"], ["MR-PRINCE", "FAROOK"], ["OZIL", "FENBOY"], ["ZIIDDHH", "FARHAN"], ["KDB", "SAFIL"], ["SREE NANDHU", "ANT-MAN"], ["ASHIFSAHEER", "ASWIN"], ["YASEEN", "ANANDHU TTN"], ["HISHAM", "INJI PELE"], ["ZEIRO", "HADIN"], ["HAWK", "ABHINAV"], ["AATISH", "HARRIS"], ["M4RVEL", "EALIAS"], ["FIZAN", "ORIN"], ["ANOOD", "NIBIN"], ["AADHI", "AYMVZN"], ["GRAFTO", "AHRAS"], ["ANANTHU", "ABRAR"], ["AMI", "SHAHEEM"], ["JASI", "EL BICHOOO"], ["ADITH", "RASLEEF"], ["SHAHID", "YAYYAPPII"], ["FYZY", "SAMIL"], ["AURAFARMER", "JITHUU"], ["WAX", "ASHI"], ["SULTHAN", "APRU"], ["NJR", "ARN"], ["ZIYAN", "FHD"], ["ATHUL", "JUMAN"], ["LUFFY", "SAVAD"], ["SACHIN", "SALMAN OK"], ["ABDUL", "SREEHARI PV"], ["SKIBIDIS", "JABBAR"], ["MUHAMMED", "NITHIN"], ["TYLER", "SPIDER MON"], ["BASI", "CHETAS PAUL"], ["DF BOOM", "SINAN"], ["PLATO", "RASHYEEEE"], ["NUHMAN", "ZLATAN"], ["NAHHLLL", "CHIFUYU"], ["BURGER", "SHADHUS"], ["SUHAIL", "MATHAAYI"], ["RICHU", "GINGERPELE"], ["ZAHRAN", "WIEDZ"], ["DILLU", "MUZAMMIL"]];
@@ -4339,10 +4339,10 @@ function adminInject(){
  btn.onclick=function(){
    btn.style.background='#e8b923';btn.style.color='#000';
    list.innerHTML='<p style="color:#aaa;font-size:13px;margin:0 0 12px">Road to Round of 32</p>'+ROAD.map(function(m,i){
-     var sc=KO_SCORES['KO-'+(i+1)]||['',''];
-     return '<div class="pw-card" data-search="'+(m[1]+' '+m[3]).toLowerCase()+'" data-saved="'+(sc[0]!==''&&sc[0]!=null?1:0)+'"><div style="color:#e8b923;font-size:12px;font-weight:800">KNOCKOUT '+(i+1)+'</div><div class="pw-row"><span class="pw-name pw-right">'+m[0]+' '+m[1]+'</span><input class="pw-in" id="koa'+i+'" type="number" min="0" value="'+sc[0]+'"><b>–</b><input class="pw-in" id="kob'+i+'" type="number" min="0" value="'+sc[1]+'"><span class="pw-name">'+m[2]+' '+m[3]+'</span></div><button class="pw-btn" style="width:100%;margin-top:10px" data-kosave="'+i+'">Save &amp; Publish</button>'+(sc[0]!==''&&sc[0]!=null?'<button class="pw-ghost" style="width:100%;margin-top:8px;color:#ff7b7b;border-color:#ff7b7b" data-koclear="'+i+'">Undo / Clear Score</button>':'')+'</div>';
+     var sc=KO_SCORES['KO-'+(i+1)]||['',''];var saved=sc[0]!==''&&sc[0]!=null;
+     return '<div class="pw-card" data-search="'+(m[1]+' '+m[3]).toLowerCase()+'" data-saved="'+(saved?1:0)+'"><div style="color:#e8b923;font-size:12px;font-weight:800">KNOCKOUT '+(i+1)+(saved?' · <span style="color:#4ade80">PUBLISHED ✓ 🔒</span>':'')+'</div><div class="pw-row"><span class="pw-name pw-right">'+m[0]+' '+m[1]+'</span><input class="pw-in" id="koa'+i+'" type="number" min="0" value="'+sc[0]+'"'+(saved?' disabled style="opacity:.55"':'')+'><b>–</b><input class="pw-in" id="kob'+i+'" type="number" min="0" value="'+sc[1]+'"'+(saved?' disabled style="opacity:.55"':'')+'><span class="pw-name">'+m[2]+' '+m[3]+'</span></div>'+(saved?'<div style="display:flex;gap:8px;margin-top:10px"><button class="pw-btn" style="flex:1;background:#14532d;color:#4ade80" disabled>Published ✓</button><button class="pw-ghost" data-koedit="'+i+'">Edit</button></div>':'<button class="pw-btn" style="width:100%;margin-top:10px" data-kosave="'+i+'">Save &amp; Publish</button>')+'</div>';
    }).join('');
-   list.querySelectorAll('[data-kosave]').forEach(function(sb){sb.onclick=async function(){
+   var bindKo=function(){list.querySelectorAll('[data-kosave]').forEach(function(sb){sb.onclick=async function(){
      var i=+sb.dataset.kosave,a=document.getElementById('koa'+i).value,b=document.getElementById('kob'+i).value;
      if(a===''||b===''){alert('Enter both scores.');return}
      if(+a===+b){alert('Knockout-il draw illa bro, winner score idu.');return}
@@ -4357,9 +4357,12 @@ function adminInject(){
        var saved=await r2.json();if(!r2.ok||!saved.length)throw new Error('Database did not update. Login again and retry.');
        try{var uid2='';try{uid2=JSON.parse(atob(tok.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub||''}catch(e){}
        await fetch("https://nqvyscmvfsmfboigpdlj.supabase.co/rest/v1/history",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+tok,"Content-Type":"application/json",Prefer:"return=representation"},body:JSON.stringify({actor_id:uid2,actor_name:"Admin",action:"Knockout "+ROAD[i][1]+" "+a+"-"+b+" "+ROAD[i][3],state_id:"solo",before_data:before,after_data:state})});}catch(e){}
-       sb.textContent='Published ✓';sb.style.background='#14532d';sb.style.color='#4ade80';
+       sb.textContent='Published ✓';sb.style.background='#14532d';sb.style.color='#4ade80';sb.disabled=true;
+       ['koa','kob'].forEach(function(p){var el=document.getElementById(p+i);el.disabled=true;el.style.opacity='.55'});
+       var card=sb.closest('.pw-card');if(card){card.dataset.saved='1';var hd=card.querySelector('div');if(hd&&hd.innerHTML.indexOf('PUBLISHED')<0)hd.innerHTML+=' · <span style="color:#4ade80">PUBLISHED ✓ 🔒</span>'}
      }catch(e){alert('Save failed: '+e.message);sb.disabled=false;sb.textContent='Save & Publish'}
-   }});
+   }})};bindKo();
+   list.querySelectorAll('[data-koedit]').forEach(function(eb){eb.onclick=function(){var i=+eb.dataset.koedit;['koa','kob'].forEach(function(p){var el=document.getElementById(p+i);el.disabled=false;el.style.opacity=''});eb.parentNode.innerHTML='<button class="pw-btn" style="width:100%" data-kosave="'+i+'">Update &amp; Publish</button>';bindKo()}});
    list.querySelectorAll('[data-koclear]').forEach(function(cb){cb.onclick=async function(){
      var i=+cb.dataset.koclear;
      if(!confirm('Knockout '+(i+1)+' score undo cheyyano?'))return;
